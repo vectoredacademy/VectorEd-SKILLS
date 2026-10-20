@@ -126,7 +126,14 @@
             </div>
 
             <!-- Header Action Controls & Badge -->
-            <div class="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto">
+            <div class="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto flex-wrap sm:flex-nowrap">
+                <!-- Package Tracker Quick Access Button -->
+                <a href="https://vectored-academy-package-tracker.netlify.app/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-sky-600 hover:bg-sky-500 active:scale-95 text-white font-extrabold px-3.5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-sky-600/20 border border-sky-400/40">
+                    <i class="fa-solid fa-clock-rotate-left text-xs"></i>
+                    <span>Package Tracker</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                </a>
+
                 <!-- Total Students Badge (Desktop view) -->
                 <div class="hidden sm:flex bg-slate-900/90 border border-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-200 items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -179,8 +186,8 @@
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-400 mt-1">Monitor remaining package hours, current topics, and weekly VectorEd SKILLS milestones.</p>
             </div>
-            <div class="text-[11px] sm:text-xs text-slate-400 italic">
-                * Click <strong class="text-amber-400">"View SKILLS Report 📊"</strong> on any student card to view report.
+            <div class="text-[11px] sm:text-xs text-slate-400 italic flex items-center gap-2">
+                <span>* Click <strong class="text-amber-400">"View SKILLS Report 📊"</strong> on any student card to view report.</span>
             </div>
         </div>
 
@@ -199,6 +206,10 @@
                 <strong class="text-slate-200">VectorEd Academy</strong> &copy; 2026. Confidential Student Multi-Portfolio Tracker.
             </div>
             <div class="flex items-center space-x-3 text-slate-400 text-[11px]">
+                <a href="https://vectored-academy-package-tracker.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline flex items-center gap-1 font-semibold">
+                    <i class="fa-solid fa-clock-rotate-left text-[10px]"></i> Package Tracker
+                </a>
+                <span>•</span>
                 <span>Santa Rosa City, Laguna</span>
                 <span>•</span>
                 <span class="text-amber-400">Full-Stack EdTech Architecture</span>
