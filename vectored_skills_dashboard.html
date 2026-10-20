@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VectorEd Academy: Student SKILLS & Multi-Portfolio Tracker Dashboard</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navyDark: '#0E1726',
+                        navyCard: '#1C2D4A',
+                        creamCard: '#FDFBD4',
+                        creamBorder: '#E5DF9E',
+                        goldAccent: '#F5A623',
+                        coralAccent: '#E74C3C',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #0E1726;
+            color: #F8F9FA;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Student Card Container Style */
+        .student-card {
+            background-color: #FDFBD4;
+            color: #1C2D4A;
+            border: 2px solid #1C2D4A;
+            box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        @media (min-width: 768px) {
+            .student-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 15px 30px -5px rgba(245, 166, 35, 0.25), 0 10px 12px -5px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        /* Modal backdrop animation */
+        .modal-fadeIn {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* SVG Circular Progress Ring */
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0E1726;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1C2D4A;
+            border-radius: 4px;
+            border: 1px solid #F5A623;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F5A623;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- ========================================== -->
+    <!-- TOP NAVIGATION HEADER BAR                  -->
+    <!-- ========================================== -->
+    <header class="bg-[#1C2D4A] border-b-2 border-amber-500/40 px-3 sm:px-6 py-3.5 sticky top-0 z-40 shadow-xl">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            
+            <!-- Logo & Title -->
+            <div class="flex items-center space-x-3 text-left w-full sm:w-auto justify-between sm:justify-start">
+                <div class="flex items-center space-x-3">
+                    <img src="https://iili.io/ndL8PQj.png" alt="VectorEd Logo" class="w-10 h-10 sm:w-12 sm:h-12 object-cover rounded-xl border-2 border-amber-500 shadow-md">
+                    <div>
+                        <h1 class="font-heading font-black text-lg sm:text-2xl text-white tracking-wide leading-tight">
+                            Vector<span class="text-amber-400">Ed</span> Academy
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-amber-200/80 font-medium">Student Package & Hours Tracking Dashboard</p>
+                    </div>
+                </div>
+
+                <!-- Total Students Badge (Mobile view right) -->
+                <div class="sm:hidden bg-slate-900/90 border border-slate-700 px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-200 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="totalStudentsCountMobile" class="text-amber-400 font-extrabold">6</span>
+                </div>
+            </div>
+
+            <!-- Header Action Controls & Badge -->
+            <div class="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto">
+                <!-- Total Students Badge (Desktop view) -->
+                <div class="hidden sm:flex bg-slate-900/90 border border-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-200 items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Total Students: <span id="totalStudentsCount" class="text-amber-400 font-extrabold">6</span></span>
+                </div>
+
+                <!-- Admin Mode Login Button -->
+                <button id="adminLoginTriggerBtn" onclick="toggleAdminAuthModal()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-extrabold px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-lock text-xs" id="adminBtnIcon"></i>
+                    <span id="adminBtnLabel">🔒 Admin Login</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- ADMIN TOOLBAR BANNER (WHEN ACTIVE)         -->
+    <!-- ========================================== -->
+    <div id="adminToolbar" class="bg-amber-500/10 border-b border-amber-500/30 px-3 sm:px-6 py-2.5 hidden">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs">
+            <div class="flex items-center gap-2 text-amber-300 font-bold text-center sm:text-left">
+                <i class="fa-solid fa-user-shield text-amber-400"></i>
+                <span>ADMIN MASTER MODE ACTIVE</span>
+            </div>
+            <div class="flex items-center justify-center flex-wrap gap-2 w-full sm:w-auto">
+                <button onclick="openAddStudentModal()" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-2 sm:py-1 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
+                    <i class="fa-solid fa-user-plus"></i> + Add Student
+                </button>
+                <button onclick="openChangeAdminPassModal()" class="flex-1 sm:flex-none bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-bold px-3 py-2 sm:py-1 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
+                    <i class="fa-solid fa-key"></i> Pass
+                </button>
+                <button onclick="logoutAdmin()" class="bg-red-600/80 hover:bg-red-600 text-white font-bold px-3 py-2 sm:py-1 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT - STUDENT PORTFOLIO GRID       -->
+    <!-- ========================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 md:px-8 py-4 sm:py-8">
+        
+        <!-- Dashboard Intro Section -->
+        <div class="mb-5 sm:mb-8 flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-4 border-b border-slate-800 pb-3 sm:pb-4">
+            <div>
+                <h2 class="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl text-white flex items-center gap-2">
+                    <span>Active Student Portfolios</span>
+                    <span class="text-[10px] sm:text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md">Real-time</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Monitor remaining package hours, current topics, and weekly VectorEd SKILLS milestones.</p>
+            </div>
+            <div class="text-[11px] sm:text-xs text-slate-400 italic">
+                * Click <strong class="text-amber-400">"View SKILLS Report 📊"</strong> on any student card to view report.
+            </div>
+        </div>
+
+        <!-- Student Cards Grid -->
+        <div id="studentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6">
+            <!-- Dynamically populated via JavaScript -->
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- FOOTER                                     -->
+    <!-- ========================================== -->
+    <footer class="bg-[#1C2D4A] border-t border-slate-800 text-slate-400 text-xs py-5 px-4 text-center mt-8 sm:mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5">
+            <div>
+                <strong class="text-slate-200">VectorEd Academy</strong> &copy; 2026. Confidential Student Multi-Portfolio Tracker.
+            </div>
+            <div class="flex items-center space-x-3 text-slate-400 text-[11px]">
+                <span>Santa Rosa City, Laguna</span>
+                <span>•</span>
+                <span class="text-amber-400">Full-Stack EdTech Architecture</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: PARENT PASSWORD AUTHENTICATION    -->
+    <!-- ========================================== -->
+    <div id="parentAuthModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border-2 border-amber-500/60 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl relative my-auto modal-fadeIn">
+            <button onclick="closeParentAuthModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded-full flex items-center justify-center mx-auto mb-2.5 text-xl">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <h3 class="font-heading font-extrabold text-lg sm:text-xl text-white">Parent Confidential Access</h3>
+                <p id="parentAuthStudentName" class="text-xs text-amber-400 font-bold mt-1">Student: NATASHA BARRETTO</p>
+                <p class="text-xs text-slate-400 mt-1.5">Enter the student-specific password provided by VectorEd Academy to view the SKILLS report.</p>
+            </div>
+
+            <form onsubmit="handleParentAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Student Password</label>
+                    <input type="password" id="parentPasswordInput" placeholder="Enter student password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    <p id="parentAuthErrorMsg" class="text-red-400 text-xs mt-1.5 hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> Incorrect password. Please try again.</p>
+                </div>
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl transition text-sm shadow-lg shadow-amber-500/20 active:scale-98">
+                    Unlock SKILLS Report 📊
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: STUDENT SKILLS REPORT MODAL       -->
+    <!-- ========================================== -->
+    <div id="skillsReportModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-3xl p-4 sm:p-6 md:p-8 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto modal-fadeIn">
+            
+            <button onclick="closeSkillsReportModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-xl p-2 z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Student Modal Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-5 pr-8 sm:pr-0">
+                <div>
+                    <span id="reportModalPackageBadge" class="bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-block mb-1">
+                        <i class="fa-solid fa-graduation-cap"></i> MASTERY PACKAGE
+                    </span>
+                    <h2 id="reportModalStudentName" class="font-heading font-black text-xl sm:text-2xl text-white">
+                        NATASHA BARRETTO
+                    </h2>
+                    <p id="reportModalSubDetails" class="text-xs text-slate-400 mt-0.5">
+                        UP Diliman • College • GENERAL CHEMISTRY • Online
+                    </p>
+                </div>
+
+                <!-- Dynamic Week Selector Dropdown -->
+                <div class="flex items-center gap-2 mt-1 sm:mt-0">
+                    <label class="text-xs font-bold text-slate-300 whitespace-nowrap">Select Week:</label>
+                    <select id="reportWeekSelect" onchange="renderActiveWeekData()" class="bg-slate-800 border-2 border-amber-500/60 rounded-xl px-3 py-1.5 text-amber-400 font-bold text-xs sm:text-sm focus:outline-none focus:border-amber-400">
+                        <option value="week1">Week 1</option>
+                        <option value="week2">Week 2</option>
+                        <option value="week3">Week 3</option>
+                        <option value="week4">Week 4</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- TEACHER INSIGHTS CARD (PLACED FIRST ABOVE TABLE) -->
+            <div class="bg-slate-800/90 border border-amber-500/40 rounded-xl p-4 sm:p-5 mb-5 shadow-md">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-heading font-bold text-xs sm:text-sm text-amber-400 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb"></i> Teacher's Weekly Insights & Guidance 💡
+                    </h3>
+                    <span id="teacherInsightWeekLabel" class="text-[10px] sm:text-[11px] font-bold text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-700">Week 1</span>
+                </div>
+                <p id="reportTeacherFeedbackText" class="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
+                    "Natasha demonstrated superb retention in balancing complex redox reactions this week."
+                </p>
+            </div>
+
+            <!-- OFFICIAL VECTORED SKILLS KPI TABLE -->
+            <div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden mb-5 shadow-inner">
+                <div class="bg-slate-800 px-3.5 py-2.5 border-b border-slate-700 flex items-center justify-between">
+                    <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-300">Official VectorEd SKILLS Matrix</span>
+                    <span class="text-[10px] text-amber-400 font-bold hidden sm:inline">Quantitative Performance Analytics</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm text-slate-200 divide-y divide-slate-800">
+                        <thead class="bg-slate-900/80 text-[11px] uppercase text-slate-400 font-semibold">
+                            <tr>
+                                <th class="py-2.5 px-3 sm:px-4">SKILLS Metric</th>
+                                <th class="py-2.5 px-2 sm:px-4 text-center">Score</th>
+                                <th class="py-2.5 px-3 sm:px-4 text-right">Benchmark</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-xs font-medium">
+                            <!-- Concept Mastery Score -->
+                            <tr class="hover:bg-slate-900/50 transition">
+                                <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
+                                    <i class="fa-solid fa-brain text-amber-400 mr-1.5"></i> Concept Mastery (CMS)
+                                </td>
+                                <td id="kpiCmsValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-amber-400 text-xs sm:text-sm">88%</td>
+                                <td id="kpiCmsDetail" class="py-2.5 px-3 sm:px-4 text-right text-slate-400 text-[11px] sm:text-xs">22 / 25 Correct</td>
+                            </tr>
+
+                            <!-- Accuracy Rate % -->
+                            <tr class="hover:bg-slate-900/50 transition">
+                                <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
+                                    <i class="fa-solid fa-bullseye text-emerald-400 mr-1.5"></i> Accuracy Rate
+                                </td>
+                                <td id="kpiAccuracyValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-emerald-400 text-xs sm:text-sm">88%</td>
+                                <td class="py-2.5 px-3 sm:px-4 text-right text-emerald-400 font-bold text-[11px] sm:text-xs">High Precision</td>
+                            </tr>
+
+                            <!-- Effort & Compliance Score -->
+                            <tr class="hover:bg-slate-900/50 transition">
+                                <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
+                                    <i class="fa-solid fa-graduation-cap text-sky-400 mr-1.5"></i> Effort Score
+                                </td>
+                                <td id="kpiEffortValue" class="py-2.5 px-2 sm:px-4 text-center font-bold text-sky-300 text-xs sm:text-sm">🎓🎓🎓🎓</td>
+                                <td id="kpiEffortText" class="py-2.5 px-3 sm:px-4 text-right text-slate-400 text-[11px] sm:text-xs">Rating: 4 / 5</td>
+                            </tr>
+
+                            <!-- Confidence Score -->
+                            <tr class="hover:bg-slate-900/50 transition">
+                                <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
+                                    <i class="fa-solid fa-gauge-high text-purple-400 mr-1.5"></i> Confidence Score
+                                </td>
+                                <td id="kpiConfidenceValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-purple-300 text-xs sm:text-sm">4/5</td>
+                                <td class="py-2.5 px-3 sm:px-4 text-right text-purple-300 font-bold text-[11px] sm:text-xs">Strong Self-Efficacy</td>
+                            </tr>
+
+                            <!-- Pace -->
+                            <tr class="hover:bg-slate-900/50 transition">
+                                <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
+                                    <i class="fa-solid fa-stopwatch text-coralAccent mr-1.5"></i> Pace (min/question)
+                                </td>
+                                <td id="kpiPaceValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-red-400 text-xs sm:text-sm">2.2 min/q</td>
+                                <td class="py-2.5 px-3 sm:px-4 text-right text-slate-400 text-[11px] sm:text-xs">Target: &lt; 3.0 min/q</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Admin Action Bar inside Modal -->
+            <div id="adminModalControlBar" class="bg-amber-500/10 border border-amber-500/40 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 hidden">
+                <div class="text-xs text-amber-300 font-bold text-center sm:text-left">
+                    <i class="fa-solid fa-pen-to-square mr-1"></i> Admin Mode: Update scores for this week
+                </div>
+                <button onclick="openEditSkillsScoresModal()" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-lg transition shadow-md">
+                    ✏️ Edit Week Scores & Feedback
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 3: ADMIN MASTER LOGIN MODAL          -->
+    <!-- ========================================== -->
+    <div id="adminLoginModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl relative my-auto modal-fadeIn">
+            <button onclick="closeAdminLoginModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 bg-amber-500/20 text-amber-400 border border-amber-500/40 rounded-full flex items-center justify-center mx-auto mb-2.5 text-xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="font-heading font-extrabold text-lg sm:text-xl text-white">Admin Master Authentication</h3>
+                <p class="text-xs text-slate-400 mt-1">Default Password: <code class="text-amber-400 bg-slate-950 px-1.5 py-0.5 rounded">123456</code></p>
+            </div>
+
+            <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Master Password</label>
+                    <input type="password" id="adminPasswordInput" placeholder="Enter master password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    <p id="adminLoginErrorMsg" class="text-red-400 text-xs mt-1.5 hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> Incorrect master password. Try again.</p>
+                </div>
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl transition text-sm shadow-lg shadow-amber-500/20 active:scale-98">
+                    Authenticate Admin Access
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 4: CHANGE ADMIN PASSWORD & QUESTION  -->
+    <!-- ========================================== -->
+    <div id="changeAdminPassModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl relative my-auto modal-fadeIn">
+            <button onclick="closeChangeAdminPassModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="mb-4">
+                <h3 class="font-heading font-extrabold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-key text-amber-400"></i> Change Master Password
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">Security Question Verification Required</p>
+            </div>
+
+            <form onsubmit="handleChangeAdminPassSubmit(event)" class="space-y-3.5">
+                <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-amber-200/90">
+                    <strong>Security Verification Question:</strong><br>
+                    "When was VectorEd Academy Founded?"
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Answer</label>
+                    <input type="text" id="secAnswerInput" placeholder="Enter security answer..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">New Master Password</label>
+                    <input type="password" id="newAdminPassInput" placeholder="Enter new password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                </div>
+
+                <p id="changeAdminPassMsg" class="text-xs font-medium"></p>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeChangeAdminPassModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700 transition">Cancel</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 5: ADD / EDIT STUDENT PORTFOLIO      -->
+    <!-- ========================================== -->
+    <div id="addStudentModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-2xl relative my-auto max-h-[88vh] overflow-y-auto modal-fadeIn">
+            <button onclick="closeAddStudentModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="mb-4">
+                <h3 id="addStudentModalTitle" class="font-heading font-extrabold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus text-amber-400"></i> Add New Student Portfolio
+                </h3>
+            </div>
+
+            <form onsubmit="handleAddStudentSubmit(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="editStudentId">
+
+                <div>
+                    <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Student Full Name</label>
+                    <input type="text" id="formStudentName" placeholder="e.g. JUAN DELA CRUZ" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">School</label>
+                        <input type="text" id="formSchool" placeholder="e.g. UP Diliman" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    </div>
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Grade / Year Level</label>
+                        <input type="text" id="formGrade" placeholder="e.g. Freshman / Grade 11" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Subject</label>
+                        <input type="text" id="formSubject" placeholder="e.g. ADVANCED CALCULUS" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    </div>
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Learning Mode</label>
+                        <select id="formMode" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm">
+                            <option value="Online">Online</option>
+                            <option value="Face to Face">Face to Face</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                    <div class="col-span-3 sm:col-span-1">
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Package Tier</label>
+                        <select id="formPackage" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-xs sm:text-sm">
+                            <option value="FOUNDATIONS PACKAGE">FOUNDATIONS (4 hrs)</option>
+                            <option value="MASTERY PACKAGE">MASTERY (7 hrs)</option>
+                            <option value="SCHOLAR'S PACKAGE">SCHOLAR'S (10 hrs)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Remaining Hrs</label>
+                        <input type="number" id="formRemainingHours" min="0" max="20" placeholder="5" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    </div>
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Total Hours</label>
+                        <input type="number" id="formTotalHours" min="1" max="20" placeholder="7" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Parent Specific Password</label>
+                    <input type="text" id="formParentPass" placeholder="e.g. student2026" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-amber-400 font-bold focus:outline-none focus:border-amber-500 text-sm" required>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeAddStudentModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700 transition">Cancel</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 6: EDIT WEEKLY SKILLS SCORES         -->
+    <!-- ========================================== -->
+    <div id="editSkillsScoresModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-2xl relative my-auto max-h-[88vh] overflow-y-auto modal-fadeIn">
+            <button onclick="closeEditSkillsScoresModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="mb-4">
+                <h3 class="font-heading font-extrabold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-amber-400"></i> Edit SKILLS Data (<span id="editWeekTitleLabel">Week 1</span>)
+                </h3>
+            </div>
+
+            <form onsubmit="handleEditSkillsScoresSubmit(event)" class="space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Correct Questions</label>
+                        <input type="number" id="editCorrectInput" min="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    </div>
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Total Questions</label>
+                        <input type="number" id="editTotalInput" min="1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Effort (1-5)</label>
+                        <input type="number" id="editEffortInput" min="1" max="5" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    </div>
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Confidence (1-5)</label>
+                        <input type="number" id="editConfidenceInput" min="1" max="5" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    </div>
+                    <div>
+                        <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Pace (min/q)</label>
+                        <input type="number" step="0.1" id="editPaceInput" min="0.1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Teacher's Weekly Feedback</label>
+                    <textarea id="editTeacherFeedbackInput" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500 text-xs" required></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeEditSkillsScoresModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700 transition">Cancel</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Save Week Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT ENGINE & LOCALSTORAGE STATE     -->
+    <!-- ========================================== -->
+    <script>
+        // Default Master Admin Credentials
+        let adminPasswordState = "123456";
+        const SECURITY_QUESTION_ANSWER = "jan 01, 2025";
+        let isAdminLoggedIn = false;
+
+        // Active State tracking
+        let activeStudentForModal = null;
+        let activeStudentForAuth = null;
+
+        // Default Mock Data for the 6 Students
+        const defaultStudents = [
+            {
+                id: "std-1",
+                name: "NATASHA BARRETTO",
+                school: "UP DILIMAN",
+                grade: "College",
+                subject: "GENERAL CHEMISTRY",
+                mode: "Online",
+                packageTier: "MASTERY PACKAGE",
+                remainingHours: 5,
+                totalHours: 7,
+                parentPassword: "natasha2026",
+                weeks: {
+                    week1: { correct: 22, total: 25, effort: 4, confidence: 4, pace: 2.2, feedback: "Natasha demonstrated superb retention in balancing complex redox reactions this week. Pacing was smooth, though extra practice on stoichiometry under timed conditions is recommended." },
+                    week2: { correct: 23, total: 25, effort: 5, confidence: 4, pace: 2.0, feedback: "Great progress on chemical kinetics and rate law derivations. Answered 92% accurately with fast computational speed." },
+                    week3: { correct: 24, total: 25, effort: 5, confidence: 5, pace: 1.8, feedback: "Mastered equilibrium constants and Le Chatelier's principle. Showing high confidence in multi-step word problems." },
+                    week4: { correct: 25, total: 25, effort: 5, confidence: 5, pace: 1.5, feedback: "Flawless score on acid-base titration curves! Ready for semester final exams." }
+                }
+            },
+            {
+                id: "std-2",
+                name: "VIC LAWRENCE",
+                school: "FEU TECH",
+                grade: "Junior Architecture",
+                subject: "STRENGTH OF MATERIALS",
+                mode: "Face to Face",
+                packageTier: "SCHOLAR'S PACKAGE",
+                remainingHours: 4,
+                totalHours: 10,
+                parentPassword: "vic2026",
+                weeks: {
+                    week1: { correct: 18, total: 20, effort: 4, confidence: 4, pace: 2.5, feedback: "Vic grasped shear stress and moment diagrams quickly. Focused on free-body diagram accuracy during hands-on sessions." },
+                    week2: { correct: 19, total: 20, effort: 5, confidence: 4, pace: 2.1, feedback: "Excellent problem framing on torsional deformation and axial loads. Very consistent compliance." },
+                    week3: { correct: 18, total: 20, effort: 4, confidence: 4, pace: 2.3, feedback: "Solid work on beam deflection and Mohr's circle analysis. Recommended review on sign conventions." },
+                    week4: { correct: 20, total: 20, effort: 5, confidence: 5, pace: 1.9, feedback: "Perfect score on column buckling equations! High architectural engineering readiness." }
+                }
+            },
+            {
+                id: "std-3",
+                name: "AJ ALBA",
+                school: "MAPUA UNIVERSITY",
+                grade: "Sophomore",
+                subject: "DIFFERENTIAL EQUATIONS",
+                mode: "Online",
+                packageTier: "FOUNDATIONS PACKAGE",
+                remainingHours: 1,
+                totalHours: 4,
+                parentPassword: "aj2026",
+                weeks: {
+                    week1: { correct: 15, total: 20, effort: 3, confidence: 3, pace: 3.2, feedback: "AJ worked on first-order separable DEs. Needs additional practice with algebraic integration steps." },
+                    week2: { correct: 16, total: 20, effort: 4, confidence: 3, pace: 2.8, feedback: "Improved solving speed on exact differential equations and integrating factors." },
+                    week3: { correct: 17, total: 20, effort: 4, confidence: 4, pace: 2.5, feedback: "Good effort on homogeneous linear equations with constant coefficients." },
+                    week4: { correct: 18, total: 20, effort: 4, confidence: 4, pace: 2.1, feedback: "Solid performance on Laplace transforms. Ready to upgrade package for advanced topics." }
+                }
+            },
+            {
+                id: "std-4",
+                name: "NADYNE KATE",
+                school: "ATENEO DE MANILA",
+                grade: "Grade 11 STEM",
+                subject: "GENERAL PHYSICS",
+                mode: "Face to Face",
+                packageTier: "MASTERY PACKAGE",
+                remainingHours: 3,
+                totalHours: 7,
+                parentPassword: "nadyne2026",
+                weeks: {
+                    week1: { correct: 17, total: 20, effort: 4, confidence: 4, pace: 2.4, feedback: "Nadyne excelled in 2D kinematics and projectile motion vectors." },
+                    week2: { correct: 18, total: 20, effort: 5, confidence: 4, pace: 2.1, feedback: "Strong grasp of Newton's laws of motion and friction forces on inclined planes." },
+                    week3: { correct: 19, total: 20, effort: 5, confidence: 5, pace: 1.9, feedback: "Excellent performance on work, energy, and momentum conservation laws." },
+                    week4: { correct: 19, total: 20, effort: 5, confidence: 5, pace: 1.8, feedback: "Consistent accuracy in rotational dynamics and torque calculations." }
+                }
+            },
+            {
+                id: "std-5",
+                name: "ENZO ARCIAGA",
+                school: "DE LA SALLE UNIVERSITY",
+                grade: "Freshman",
+                subject: "CALCULUS 1",
+                mode: "Online",
+                packageTier: "SCHOLAR'S PACKAGE",
+                remainingHours: 7,
+                totalHours: 10,
+                parentPassword: "enzo2026",
+                weeks: {
+                    week1: { correct: 24, total: 25, effort: 5, confidence: 5, pace: 1.6, feedback: "Enzo showed outstanding proficiency in limit evaluation and continuity theorems." },
+                    week2: { correct: 25, total: 25, effort: 5, confidence: 5, pace: 1.4, feedback: "Perfect score on implicit differentiation and related rates word problems!" },
+                    week3: { correct: 24, total: 25, effort: 5, confidence: 5, pace: 1.5, feedback: "Excellent execution on optimization problems and curve sketching." },
+                    week4: { correct: 25, total: 25, effort: 5, confidence: 5, pace: 1.2, feedback: "Mastered definite integrals and Fundamental Theorem of Calculus." }
+                }
+            },
+            {
+                id: "std-6",
+                name: "MARCUS GABRIEL",
+                school: "PHILIPPINE SCIENCE HS",
+                grade: "Grade 10",
+                subject: "ADVANCED ALGEBRA",
+                mode: "Face to Face",
+                packageTier: "FOUNDATIONS PACKAGE",
+                remainingHours: 2,
+                totalHours: 4,
+                parentPassword: "marcus2026",
+                weeks: {
+                    week1: { correct: 16, total: 20, effort: 4, confidence: 3, pace: 2.7, feedback: "Marcus worked through quadratic functions and complex number operations." },
+                    week2: { correct: 17, total: 20, effort: 4, confidence: 4, pace: 2.4, feedback: "Solid improvement in polynomial synthetic division and rational root theorem." },
+                    week3: { correct: 18, total: 20, effort: 5, confidence: 4, pace: 2.2, feedback: "Grasped logarithmic and exponential equation solving with ease." },
+                    week4: { correct: 19, total: 20, effort: 5, confidence: 5, pace: 1.9, feedback: "Great result on systems of non-linear equations. Ready for SHS Pre-Calculus." }
+                }
+            }
+        ];
+
+        let studentsList = [];
+
+        // --- APP INITIALIZATION & LOCALSTORAGE SYNC ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedData();
+            renderStudentGrid();
+        });
+
+        function loadSavedData() {
+            // Load Admin Password
+            const savedAdminPass = localStorage.getItem('vectorEd_adminPass');
+            if (savedAdminPass) {
+                adminPasswordState = savedAdminPass;
+            }
+
+            // Load Students Data
+            const savedStudents = localStorage.getItem('vectorEd_studentsList');
+            if (savedStudents) {
+                try {
+                    studentsList = JSON.parse(savedStudents);
+                } catch(e) {
+                    studentsList = [...defaultStudents];
+                }
+            } else {
+                studentsList = [...defaultStudents];
+                saveStudentsToStorage();
+            }
+        }
+
+        function saveStudentsToStorage() {
+            localStorage.setItem('vectorEd_studentsList', JSON.stringify(studentsList));
+            updateTotalStudentsBadge();
+        }
+
+        function updateTotalStudentsBadge() {
+            document.getElementById('totalStudentsCount').innerText = studentsList.length;
+            document.getElementById('totalStudentsCountMobile').innerText = studentsList.length;
+        }
+
+        // --- RENDER STUDENT GRID ---
+        function renderStudentGrid() {
+            const grid = document.getElementById('studentGrid');
+            grid.innerHTML = '';
+
+            studentsList.forEach(student => {
+                // Calculate Overall CMS % from available weeks
+                let totalCorrect = 0;
+                let totalQuestions = 0;
+                Object.values(student.weeks).forEach(w => {
+                    totalCorrect += w.correct;
+                    totalQuestions += w.total;
+                });
+                const overallCms = Math.round((totalCorrect / totalQuestions) * 100) || 0;
+
+                // Circular gauge values (radius=36, circumference ~ 226)
+                const circumference = 226;
+                const offset = circumference - (overallCms / 100) * circumference;
+
+                const cardHtml = `
+                    <div class="student-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+                        
+                        <!-- Top Section: Gauge + Package Badge -->
+                        <div>
+                            <div class="flex items-start justify-between gap-2.5 mb-3">
+                                
+                                <!-- Circular Gauge -->
+                                <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center">
+                                    <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 80 80">
+                                        <circle cx="40" cy="40" r="36" stroke="#E5DF9E" stroke-width="7" fill="transparent"/>
+                                        <circle cx="40" cy="40" r="36" stroke="#E74C3C" stroke-width="7" fill="transparent"
+                                                stroke-linecap="round"
+                                                class="progress-ring-circle"
+                                                style="stroke-dasharray: ${circumference}; stroke-dashoffset: ${offset};"/>
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                        <span class="text-xs sm:text-sm font-black text-[#1C2D4A] leading-none">${overallCms}%</span>
+                                        <span class="text-[8px] sm:text-[9px] font-bold text-slate-700 leading-none mt-0.5">MASTERY</span>
+                                    </div>
+                                </div>
+
+                                <!-- Package Badge & Hours -->
+                                <div class="text-right flex-1">
+                                    <span class="inline-block bg-[#1C2D4A] text-amber-400 text-[9px] sm:text-[10px] font-black px-2 sm:px-2.5 py-1 rounded-full border border-amber-500/40 uppercase tracking-wider">
+                                        🎓 ${student.packageTier}
+                                    </span>
+                                    <div class="mt-1.5 sm:mt-2 text-xs font-extrabold text-red-600">
+                                        Remaining Hours: ${student.remainingHours} / ${student.totalHours}
+                                    </div>
+                                    <div class="text-[10px] text-slate-600 font-bold mt-0.5">
+                                        Overall Progress Level
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Student Info Section -->
+                            <div class="bg-white/80 border border-[#E5DF9E] rounded-xl p-3 space-y-1.5 mb-3.5 text-xs">
+                                <div class="font-black text-xs sm:text-sm text-[#1C2D4A] flex items-center gap-1.5 border-b border-slate-200 pb-1.5">
+                                    <i class="fa-solid fa-user-graduate text-amber-600"></i>
+                                    <span class="truncate">${student.name}</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+                                    <div class="text-slate-700 font-semibold truncate">
+                                        🏫 <strong>School:</strong> ${student.school}
+                                    </div>
+                                    <div class="text-slate-700 font-semibold truncate">
+                                        🎓 <strong>Grade:</strong> ${student.grade}
+                                    </div>
+                                    <div class="text-slate-700 font-semibold truncate sm:col-span-2">
+                                        📚 <strong>Subject:</strong> <span class="text-[#1C2D4A] font-extrabold">${student.subject}</span>
+                                    </div>
+                                    <div class="text-slate-700 font-semibold sm:col-span-2">
+                                        💻 <strong>Mode:</strong> ${student.mode}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Action Bar -->
+                        <div class="space-y-2">
+                            <button onclick="promptParentAuth('${student.id}')" class="w-full bg-[#F5A623] hover:bg-amber-400 active:scale-98 text-[#1C2D4A] font-extrabold py-2.5 px-3 rounded-xl text-xs transition shadow-md border border-amber-600/40 flex items-center justify-center gap-2">
+                                <span>View SKILLS Report 📊</span>
+                            </button>
+
+                            ${isAdminLoggedIn ? `
+                                <div class="flex items-center gap-2 pt-1.5 border-t border-slate-300">
+                                    <button onclick="openEditStudentModal('${student.id}')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold py-1.5 text-[11px] rounded-lg transition">
+                                        ✏️ Edit Details
+                                    </button>
+                                    <button onclick="deleteStudent('${student.id}')" class="bg-red-600 hover:bg-red-500 text-white font-bold py-1.5 px-3 text-[11px] rounded-lg transition">
+                                        🗑️
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        // --- PARENT CONFIDENTIAL AUTHENTICATION ---
+        function promptParentAuth(studentId) {
+            const student = studentsList.find(s => s.id === studentId);
+            if (!student) return;
+
+            // If Admin is currently logged in, bypass parent password check
+            if (isAdminLoggedIn) {
+                openSkillsReportModal(student);
+                return;
+            }
+
+            activeStudentForAuth = student;
+            document.getElementById('parentAuthStudentName').innerText = `Student: ${student.name}`;
+            document.getElementById('parentPasswordInput').value = '';
+            document.getElementById('parentAuthErrorMsg').classList.add('hidden');
+            document.getElementById('parentAuthModal').classList.remove('hidden');
+        }
+
+        function closeParentAuthModal() {
+            document.getElementById('parentAuthModal').classList.add('hidden');
+            activeStudentForAuth = null;
+        }
+
+        function handleParentAuthSubmit(event) {
+            event.preventDefault();
+            const inputPass = document.getElementById('parentPasswordInput').value.trim();
+
+            if (activeStudentForAuth && inputPass === activeStudentForAuth.parentPassword) {
+                const targetStudent = activeStudentForAuth;
+                closeParentAuthModal();
+                openSkillsReportModal(targetStudent);
+            } else {
+                document.getElementById('parentAuthErrorMsg').classList.remove('hidden');
+            }
+        }
+
+        // --- SKILLS REPORT MODAL LOGIC ---
+        function openSkillsReportModal(student) {
+            activeStudentForModal = student;
+
+            // Populate Modal Header Details
+            document.getElementById('reportModalStudentName').innerText = student.name;
+            document.getElementById('reportModalPackageBadge').innerHTML = `<i class="fa-solid fa-graduation-cap"></i> ${student.packageTier}`;
+            document.getElementById('reportModalSubDetails').innerText = `${student.school} • ${student.grade} • ${student.subject} • ${student.mode}`;
+
+            // Reset week selector to week1
+            document.getElementById('reportWeekSelect').value = 'week1';
+
+            // Show admin controls if active
+            if (isAdminLoggedIn) {
+                document.getElementById('adminModalControlBar').classList.remove('hidden');
+            } else {
+                document.getElementById('adminModalControlBar').classList.add('hidden');
+            }
+
+            renderActiveWeekData();
+            document.getElementById('skillsReportModal').classList.remove('hidden');
+        }
+
+        function closeSkillsReportModal() {
+            document.getElementById('skillsReportModal').classList.add('hidden');
+            activeStudentForModal = null;
+        }
+
+        function renderActiveWeekData() {
+            if (!activeStudentForModal) return;
+
+            const selectedWeekKey = document.getElementById('reportWeekSelect').value;
+            const weekData = activeStudentForModal.weeks[selectedWeekKey];
+
+            if (!weekData) return;
+
+            // Update Week Labels
+            const weekTitle = selectedWeekKey.replace('week', 'Week ');
+            document.getElementById('teacherInsightWeekLabel').innerText = weekTitle;
+
+            // Update Teacher Feedback
+            document.getElementById('reportTeacherFeedbackText').innerText = `"${weekData.feedback}"`;
+
+            // Calculate CMS % Formula = (Correct / Total) * 100
+            const cmsPercent = Math.round((weekData.correct / weekData.total) * 100);
+
+            document.getElementById('kpiCmsValue').innerText = `${cmsPercent}%`;
+            document.getElementById('kpiCmsDetail').innerText = `${weekData.correct} / ${weekData.total} Correct`;
+
+            document.getElementById('kpiAccuracyValue').innerText = `${cmsPercent}%`;
+
+            // Convert Effort Score (1-5) to 🎓 graduation cap icons
+            let caps = '';
+            for (let i = 0; i < weekData.effort; i++) {
+                caps += '🎓';
+            }
+            document.getElementById('kpiEffortValue').innerText = caps;
+            document.getElementById('kpiEffortText').innerText = `Rating: ${weekData.effort} / 5`;
+
+            // Confidence Score
+            document.getElementById('kpiConfidenceValue').innerText = `${weekData.confidence}/5`;
+
+            // Pace (minutes / question)
+            document.getElementById('kpiPaceValue').innerText = `${weekData.pace} min/q`;
+        }
+
+        // --- ADMIN LOGIN & AUTH ---
+        function toggleAdminAuthModal() {
+            if (isAdminLoggedIn) {
+                logoutAdmin();
+            } else {
+                document.getElementById('adminPasswordInput').value = '';
+                document.getElementById('adminLoginErrorMsg').classList.add('hidden');
+                document.getElementById('adminLoginModal').classList.remove('hidden');
+            }
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+
+        function handleAdminLoginSubmit(event) {
+            event.preventDefault();
+            const inputPass = document.getElementById('adminPasswordInput').value;
+
+            if (inputPass === adminPasswordState) {
+                isAdminLoggedIn = true;
+                closeAdminLoginModal();
+                updateAdminUiState();
+            } else {
+                document.getElementById('adminLoginErrorMsg').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            updateAdminUiState();
+        }
+
+        function updateAdminUiState() {
+            const label = document.getElementById('adminBtnLabel');
+            const icon = document.getElementById('adminBtnIcon');
+            const toolbar = document.getElementById('adminToolbar');
+
+            if (isAdminLoggedIn) {
+                label.innerText = 'Admin Mode On';
+                icon.className = 'fa-solid fa-user-check text-xs';
+                toolbar.classList.remove('hidden');
+            } else {
+                label.innerText = '🔒 Admin Login';
+                icon.className = 'fa-solid fa-lock text-xs';
+                toolbar.classList.add('hidden');
+            }
+
+            renderStudentGrid();
+
+            // Refresh report modal if open
+            if (activeStudentForModal) {
+                if (isAdminLoggedIn) {
+                    document.getElementById('adminModalControlBar').classList.remove('hidden');
+                } else {
+                    document.getElementById('adminModalControlBar').classList.add('hidden');
+                }
+            }
+        }
+
+        // --- CHANGE ADMIN PASSWORD & SECURITY QUESTION ---
+        function openChangeAdminPassModal() {
+            document.getElementById('secAnswerInput').value = '';
+            document.getElementById('newAdminPassInput').value = '';
+            document.getElementById('changeAdminPassMsg').innerText = '';
+            document.getElementById('changeAdminPassModal').classList.remove('hidden');
+        }
+
+        function closeChangeAdminPassModal() {
+            document.getElementById('changeAdminPassModal').classList.add('hidden');
+        }
+
+        function handleChangeAdminPassSubmit(event) {
+            event.preventDefault();
+            const answer = document.getElementById('secAnswerInput').value.trim().toLowerCase();
+            const newPass = document.getElementById('newAdminPassInput').value.trim();
+            const msg = document.getElementById('changeAdminPassMsg');
+
+            // Verification Check for "Jan 01, 2025" (Case-insensitive check)
+            if (!answer.includes('jan') || !answer.includes('2025')) {
+                msg.className = 'text-red-400 text-xs font-bold';
+                msg.innerText = 'Incorrect answer to security question.';
+                return;
+            }
+
+            if (newPass.length < 4) {
+                msg.className = 'text-red-400 text-xs font-bold';
+                msg.innerText = 'Password must be at least 4 characters.';
+                return;
+            }
+
+            adminPasswordState = newPass;
+            localStorage.setItem('vectorEd_adminPass', adminPasswordState);
+
+            msg.className = 'text-emerald-400 text-xs font-bold';
+            msg.innerText = 'Master Admin Password successfully updated!';
+
+            setTimeout(() => {
+                closeChangeAdminPassModal();
+            }, 1200);
+        }
+
+        // --- ADD / EDIT STUDENT PORTFOLIO ---
+        function openAddStudentModal() {
+            document.getElementById('addStudentModalTitle').innerText = 'Add New Student Portfolio';
+            document.getElementById('editStudentId').value = '';
+            document.getElementById('formStudentName').value = '';
+            document.getElementById('formSchool').value = '';
+            document.getElementById('formGrade').value = '';
+            document.getElementById('formSubject').value = '';
+            document.getElementById('formMode').value = 'Online';
+            document.getElementById('formPackage').value = 'MASTERY PACKAGE';
+            document.getElementById('formRemainingHours').value = '5';
+            document.getElementById('formTotalHours').value = '7';
+            document.getElementById('formParentPass').value = 'student2026';
+
+            document.getElementById('addStudentModal').classList.remove('hidden');
+        }
+
+        function openEditStudentModal(studentId) {
+            const student = studentsList.find(s => s.id === studentId);
+            if (!student) return;
+
+            document.getElementById('addStudentModalTitle').innerText = `Edit ${student.name}'s Portfolio`;
+            document.getElementById('editStudentId').value = student.id;
+            document.getElementById('formStudentName').value = student.name;
+            document.getElementById('formSchool').value = student.school;
+            document.getElementById('formGrade').value = student.grade;
+            document.getElementById('formSubject').value = student.subject;
+            document.getElementById('formMode').value = student.mode;
+            document.getElementById('formPackage').value = student.packageTier;
+            document.getElementById('formRemainingHours').value = student.remainingHours;
+            document.getElementById('formTotalHours').value = student.totalHours;
+            document.getElementById('formParentPass').value = student.parentPassword;
+
+            document.getElementById('addStudentModal').classList.remove('hidden');
+        }
+
+        function closeAddStudentModal() {
+            document.getElementById('addStudentModal').classList.add('hidden');
+        }
+
+        function handleAddStudentSubmit(event) {
+            event.preventDefault();
+            const editId = document.getElementById('editStudentId').value;
+
+            if (editId) {
+                // Update Existing
+                const student = studentsList.find(s => s.id === editId);
+                if (student) {
+                    student.name = document.getElementById('formStudentName').value.trim().toUpperCase();
+                    student.school = document.getElementById('formSchool').value.trim();
+                    student.grade = document.getElementById('formGrade').value.trim();
+                    student.subject = document.getElementById('formSubject').value.trim().toUpperCase();
+                    student.mode = document.getElementById('formMode').value;
+                    student.packageTier = document.getElementById('formPackage').value;
+                    student.remainingHours = parseInt(document.getElementById('formRemainingHours').value) || 0;
+                    student.totalHours = parseInt(document.getElementById('formTotalHours').value) || 1;
+                    student.parentPassword = document.getElementById('formParentPass').value.trim();
+                }
+            } else {
+                // Add New Student
+                const newStudent = {
+                    id: 'std-' + Date.now(),
+                    name: document.getElementById('formStudentName').value.trim().toUpperCase(),
+                    school: document.getElementById('formSchool').value.trim(),
+                    grade: document.getElementById('formGrade').value.trim(),
+                    subject: document.getElementById('formSubject').value.trim().toUpperCase(),
+                    mode: document.getElementById('formMode').value,
+                    packageTier: document.getElementById('formPackage').value,
+                    remainingHours: parseInt(document.getElementById('formRemainingHours').value) || 0,
+                    totalHours: parseInt(document.getElementById('formTotalHours').value) || 1,
+                    parentPassword: document.getElementById('formParentPass').value.trim(),
+                    weeks: {
+                        week1: { correct: 18, total: 20, effort: 4, confidence: 4, pace: 2.5, feedback: "Initial baseline diagnostic session completed smoothly." },
+                        week2: { correct: 19, total: 20, effort: 4, confidence: 4, pace: 2.2, feedback: "Consistent problem solving effort across core concepts." },
+                        week3: { correct: 19, total: 20, effort: 5, confidence: 4, pace: 2.0, feedback: "Showing great retention and speed during guided practice." },
+                        week4: { correct: 20, total: 20, effort: 5, confidence: 5, pace: 1.8, feedback: "Achieved full concept mastery for current package goals." }
+                    }
+                };
+                studentsList.push(newStudent);
+            }
+
+            saveStudentsToStorage();
+            renderStudentGrid();
+            closeAddStudentModal();
+        }
+
+        function deleteStudent(studentId) {
+            const student = studentsList.find(s => s.id === studentId);
+            if (!student) return;
+
+            if (confirm(`Are you sure you want to remove ${student.name} from VectorEd Academy's active roster?`)) {
+                studentsList = studentsList.filter(s => s.id !== studentId);
+                saveStudentsToStorage();
+                renderStudentGrid();
+            }
+        }
+
+        // --- EDIT WEEKLY SKILLS SCORES ---
+        function openEditSkillsScoresModal() {
+            if (!activeStudentForModal) return;
+
+            const selectedWeekKey = document.getElementById('reportWeekSelect').value;
+            const weekData = activeStudentForModal.weeks[selectedWeekKey];
+
+            document.getElementById('editWeekTitleLabel').innerText = selectedWeekKey.replace('week', 'Week ');
+            document.getElementById('editCorrectInput').value = weekData.correct;
+            document.getElementById('editTotalInput').value = weekData.total;
+            document.getElementById('editEffortInput').value = weekData.effort;
+            document.getElementById('editConfidenceInput').value = weekData.confidence;
+            document.getElementById('editPaceInput').value = weekData.pace;
+            document.getElementById('editTeacherFeedbackInput').value = weekData.feedback;
+
+            document.getElementById('editSkillsScoresModal').classList.remove('hidden');
+        }
+
+        function closeEditSkillsScoresModal() {
+            document.getElementById('editSkillsScoresModal').classList.add('hidden');
+        }
+
+        function handleEditSkillsScoresSubmit(event) {
+            event.preventDefault();
+            if (!activeStudentForModal) return;
+
+            const selectedWeekKey = document.getElementById('reportWeekSelect').value;
+            const weekData = activeStudentForModal.weeks[selectedWeekKey];
+
+            weekData.correct = parseInt(document.getElementById('editCorrectInput').value) || 0;
+            weekData.total = parseInt(document.getElementById('editTotalInput').value) || 1;
+            weekData.effort = parseInt(document.getElementById('editEffortInput').value) || 1;
+            weekData.confidence = parseInt(document.getElementById('editConfidenceInput').value) || 1;
+            weekData.pace = parseFloat(document.getElementById('editPaceInput').value) || 2.0;
+            weekData.feedback = document.getElementById('editTeacherFeedbackInput').value.trim();
+
+            saveStudentsToStorage();
+            renderActiveWeekData();
+            renderStudentGrid();
+            closeEditSkillsScoresModal();
+        }
+    </script>
+</body>
+</html>
