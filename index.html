@@ -80,6 +80,15 @@
             transform-origin: 50% 50%;
         }
 
+        /* Fast Pulse Animation for Skeleton Loading Screen */
+        @keyframes pulse-fast {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .animate-pulse-fast {
+            animation: pulse-fast 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
@@ -121,7 +130,7 @@
                 <!-- Total Students Badge (Mobile view right) -->
                 <div class="sm:hidden bg-slate-900/90 border border-slate-700 px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-200 flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span id="totalStudentsCountMobile" class="text-amber-400 font-extrabold">6</span>
+                    <span id="totalStudentsCountMobile" class="text-amber-400 font-extrabold">...</span>
                 </div>
             </div>
 
@@ -136,8 +145,8 @@
 
                 <!-- Total Students Badge (Desktop view) -->
                 <div class="hidden sm:flex bg-slate-900/90 border border-slate-700 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-200 items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>Total Students: <span id="totalStudentsCount" class="text-amber-400 font-extrabold">6</span></span>
+                    <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Sync Status"></span>
+                    <span>Total Students: <span id="totalStudentsCount" class="text-amber-400 font-extrabold">...</span></span>
                 </div>
 
                 <!-- Admin Mode Login Button -->
@@ -157,10 +166,14 @@
             <div class="flex items-center gap-2 text-amber-300 font-bold text-center sm:text-left">
                 <i class="fa-solid fa-user-shield text-amber-400"></i>
                 <span>ADMIN MASTER MODE ACTIVE</span>
+                <span id="syncStatusBadge" class="ml-2 px-2 py-0.5 rounded bg-slate-900 text-[10px] text-slate-300 border border-slate-700">Local Cache</span>
             </div>
             <div class="flex items-center justify-center flex-wrap gap-2 w-full sm:w-auto">
                 <button onclick="openAddStudentModal()" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-2 sm:py-1 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
                     <i class="fa-solid fa-user-plus"></i> + Add Student
+                </button>
+                <button onclick="openBackendConfigModal()" class="flex-1 sm:flex-none bg-sky-700 hover:bg-sky-600 text-white border border-sky-400/30 font-bold px-3 py-2 sm:py-1 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
+                    <i class="fa-solid fa-cloud"></i> Cloud Sync
                 </button>
                 <button onclick="openChangeAdminPassModal()" class="flex-1 sm:flex-none bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-bold px-3 py-2 sm:py-1 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
                     <i class="fa-solid fa-key"></i> Pass
@@ -182,7 +195,9 @@
             <div>
                 <h2 class="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl text-white flex items-center gap-2">
                     <span>Active Student Portfolios</span>
-                    <span class="text-[10px] sm:text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md">Real-time</span>
+                    <span id="realtimeBadge" class="text-[10px] sm:text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate text-[10px] animate-spin"></i> Syncing Live
+                    </span>
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-400 mt-1">Monitor remaining package hours, current topics, and weekly VectorEd SKILLS milestones.</p>
             </div>
@@ -193,7 +208,7 @@
 
         <!-- Student Cards Grid -->
         <div id="studentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:gap-6">
-            <!-- Dynamically populated via JavaScript -->
+            <!-- Loading Skeletons rendered instantly before data loads -->
         </div>
     </main>
 
@@ -577,11 +592,73 @@
         </div>
     </div>
 
+    <!-- ========================================== -->
+    <!-- MODAL 7: GOOGLE APPS SCRIPT CLOUD CONFIG   -->
+    <!-- ========================================== -->
+    <div id="backendConfigModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border-2 border-sky-500 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl relative my-auto modal-fadeIn">
+            <button onclick="closeBackendConfigModal()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white transition text-lg p-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="mb-4">
+                <h3 class="font-heading font-extrabold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-cloud text-sky-400"></i> Google Apps Script Backend
+                </h3>
+                <p class="text-xs text-slate-400 mt-1">Paste your deployed Google Apps Script Web App URL to sync student portfolios across all devices in real-time.</p>
+            </div>
+
+            <form onsubmit="handleBackendConfigSubmit(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Web App URL (/exec)</label>
+                    <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sky-300 focus:outline-none focus:border-sky-500 text-xs">
+                </div>
+
+                <p id="backendConfigMsg" class="text-xs font-medium"></p>
+
+                <div class="flex items-center justify-between gap-2 pt-2">
+                    <button type="button" onclick="forcePullFromCloud()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate"></i> Pull Data
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeBackendConfigModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold hover:bg-slate-700 transition">Cancel</button>
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold transition">Save & Sync</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- ========================================== -->
-    <!-- JAVASCRIPT ENGINE & LOCALSTORAGE STATE     -->
+    <!-- MODAL 8: CUSTOM DELETE CONFIRMATION        -->
+    <!-- ========================================== -->
+    <div id="deleteConfirmModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3.5 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border-2 border-red-500 rounded-2xl w-full max-w-sm p-5 sm:p-6 shadow-2xl relative my-auto modal-fadeIn text-center">
+            <div class="w-12 h-12 bg-red-500/20 text-red-400 border border-red-500/40 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="font-heading font-extrabold text-lg text-white">Remove Student Portfolio?</h3>
+            <p id="deleteConfirmText" class="text-xs text-slate-300 mt-1.5 mb-5">Are you sure you want to remove this student?</p>
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="closeDeleteConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700 transition">Cancel</button>
+                <button id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition">Yes, Remove</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT ENGINE & CLOUD BACKEND SYNC     -->
     <!-- ========================================== -->
     <script>
+        // =========================================================================
+        // GOOGLE APPS SCRIPT BACKEND CONFIGURATION
+        // Paste your deployed Google Apps Script Web App URL inside the quotes below
+        // so all parents & devices load live data automatically without setup:
+        // =========================================================================
+        const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxKIUvMy-GAKcAE44o9Smpmi5oou-F4LaNj3z2SalD04U7ndQM5RhJmDR9bAo_i5Pxt/exec"; 
+
+        let gasWebAppUrl = localStorage.getItem('vectorEd_gasUrl') || DEFAULT_GAS_WEB_APP_URL;
+
         // Default Master Admin Credentials
         let adminPasswordState = "123456";
         const SECURITY_QUESTION_ANSWER = "jan 01, 2025";
@@ -590,6 +667,7 @@
         // Active State tracking
         let activeStudentForModal = null;
         let activeStudentForAuth = null;
+        let pendingDeleteStudentId = null;
 
         // Default Mock Data for the 6 Students
         const defaultStudents = [
@@ -705,20 +783,67 @@
 
         let studentsList = [];
 
-        // --- APP INITIALIZATION & LOCALSTORAGE SYNC ---
-        document.addEventListener('DOMContentLoaded', () => {
-            loadSavedData();
-            renderStudentGrid();
+        // --- APP INITIALIZATION & CLOUD SYNC ---
+        document.addEventListener('DOMContentLoaded', async () => {
+            renderLoadingSkeletons();
+            loadLocalData();
+
+            if (gasWebAppUrl) {
+                await fetchFromGoogleSheets();
+            } else {
+                // Brief visual transition if running strictly on local cache without a cloud URL
+                setTimeout(() => {
+                    renderStudentGrid();
+                    updateTotalStudentsBadge();
+                    setSyncIndicator('local', 'Local Cache');
+                }, 350);
+            }
         });
 
-        function loadSavedData() {
-            // Load Admin Password
+        function renderLoadingSkeletons() {
+            const grid = document.getElementById('studentGrid');
+            document.getElementById('totalStudentsCount').innerText = '...';
+            document.getElementById('totalStudentsCountMobile').innerText = '...';
+
+            let skeletons = '';
+            for (let i = 0; i < 6; i++) {
+                skeletons += `
+                <div class="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-4 sm:p-5 flex flex-col justify-between animate-pulse-fast">
+                    <div>
+                        <div class="flex items-start justify-between gap-2.5 mb-3">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-slate-700 flex items-center justify-center bg-slate-800/80 flex-shrink-0">
+                                <div class="w-8 h-3 bg-slate-700 rounded"></div>
+                            </div>
+                            <div class="flex-1 flex flex-col items-end space-y-2 pt-1">
+                                <div class="h-5 bg-slate-700 rounded-full w-28"></div>
+                                <div class="h-3.5 bg-slate-700/80 rounded w-32"></div>
+                                <div class="h-2.5 bg-slate-700/60 rounded w-24"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/50 border border-slate-700/60 rounded-xl p-3 space-y-2.5 mb-3.5">
+                            <div class="h-4 bg-slate-700 rounded w-3/4"></div>
+                            <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-700/50">
+                                <div class="h-3 bg-slate-700/70 rounded w-full"></div>
+                                <div class="h-3 bg-slate-700/70 rounded w-5/6"></div>
+                                <div class="h-3 bg-slate-700/70 rounded w-4/5 col-span-2"></div>
+                                <div class="h-3 bg-slate-700/70 rounded w-1/2 col-span-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="h-9 bg-slate-700/80 rounded-xl w-full"></div>
+                </div>`;
+            }
+            grid.innerHTML = skeletons;
+        }
+
+        function loadLocalData() {
             const savedAdminPass = localStorage.getItem('vectorEd_adminPass');
             if (savedAdminPass) {
                 adminPasswordState = savedAdminPass;
             }
 
-            // Load Students Data
             const savedStudents = localStorage.getItem('vectorEd_studentsList');
             if (savedStudents) {
                 try {
@@ -728,18 +853,169 @@
                 }
             } else {
                 studentsList = [...defaultStudents];
-                saveStudentsToStorage();
+                localStorage.setItem('vectorEd_studentsList', JSON.stringify(studentsList));
+            }
+        }
+
+        function setSyncIndicator(state, text) {
+            const badge = document.getElementById('syncStatusBadge');
+            const realtime = document.getElementById('realtimeBadge');
+            if (state === 'syncing') {
+                badge.innerText = text || 'Syncing...';
+                badge.className = 'ml-2 px-2 py-0.5 rounded bg-amber-500/20 text-[10px] text-amber-300 border border-amber-500/40';
+                realtime.className = 'text-[10px] sm:text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md flex items-center gap-1.5';
+                realtime.innerHTML = '<i class="fa-solid fa-rotate text-[10px] animate-spin"></i> Syncing Live';
+            } else if (state === 'synced') {
+                badge.innerText = text || 'Cloud Synced';
+                badge.className = 'ml-2 px-2 py-0.5 rounded bg-emerald-500/20 text-[10px] text-emerald-300 border border-emerald-500/40';
+                realtime.className = 'text-[10px] sm:text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-md flex items-center gap-1.5';
+                realtime.innerHTML = '<i class="fa-solid fa-circle-check text-[10px]"></i> Live Sync Active';
+            } else if (state === 'error') {
+                badge.innerText = text || 'Offline / Error';
+                badge.className = 'ml-2 px-2 py-0.5 rounded bg-red-500/20 text-[10px] text-red-300 border border-red-500/40';
+                realtime.className = 'text-[10px] sm:text-xs font-bold bg-slate-700 text-slate-300 border border-slate-600 px-2 py-0.5 rounded-md flex items-center gap-1.5';
+                realtime.innerHTML = '<i class="fa-solid fa-database text-[10px]"></i> Offline Cache';
+            } else {
+                badge.innerText = text || 'Local Cache';
+                badge.className = 'ml-2 px-2 py-0.5 rounded bg-slate-900 text-[10px] text-slate-300 border border-slate-700';
+                realtime.className = 'text-[10px] sm:text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md';
+                realtime.innerText = 'Real-time';
+            }
+        }
+
+        async function fetchFromGoogleSheets() {
+            if (!gasWebAppUrl) return false;
+            setSyncIndicator('syncing', 'Loading Cloud...');
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+                const response = await fetch(`${gasWebAppUrl}?action=getAll&t=${Date.now()}`, {
+                    method: 'GET',
+                    redirect: 'follow',
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+
+                const result = await response.json();
+                if (result && result.status === 'success') {
+                    if (Array.isArray(result.students) && result.students.length > 0) {
+                        studentsList = result.students;
+                        localStorage.setItem('vectorEd_studentsList', JSON.stringify(studentsList));
+                    } else if (Array.isArray(result.students) && result.students.length === 0) {
+                        // Cloud sheet is empty; seed it with current local data
+                        await syncToGoogleSheets();
+                    }
+                    if (result.adminPass) {
+                        adminPasswordState = String(result.adminPass);
+                        localStorage.setItem('vectorEd_adminPass', adminPasswordState);
+                    }
+                    renderStudentGrid();
+                    updateTotalStudentsBadge();
+                    setSyncIndicator('synced', 'Cloud Synced');
+                    return true;
+                }
+                throw new Error('Invalid backend payload');
+            } catch (err) {
+                console.warn('Google Sheets Fetch fallback:', err.message);
+                renderStudentGrid();
+                updateTotalStudentsBadge();
+                setSyncIndicator('error', 'Offline Cache');
+                return false;
+            }
+        }
+
+        async function syncToGoogleSheets() {
+            if (!gasWebAppUrl) return;
+            setSyncIndicator('syncing', 'Saving to Cloud...');
+            try {
+                const response = await fetch(gasWebAppUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'saveAll',
+                        students: studentsList,
+                        adminPass: adminPasswordState
+                    })
+                });
+                const result = await response.json();
+                if (result && result.status === 'success') {
+                    setSyncIndicator('synced', 'Cloud Synced');
+                } else {
+                    setSyncIndicator('error', 'Cloud Save Error');
+                }
+            } catch (err) {
+                console.error('Google Sheets Save Error:', err);
+                setSyncIndicator('error', 'Saved Locally Only');
             }
         }
 
         function saveStudentsToStorage() {
             localStorage.setItem('vectorEd_studentsList', JSON.stringify(studentsList));
             updateTotalStudentsBadge();
+            syncToGoogleSheets();
         }
 
         function updateTotalStudentsBadge() {
             document.getElementById('totalStudentsCount').innerText = studentsList.length;
             document.getElementById('totalStudentsCountMobile').innerText = studentsList.length;
+        }
+
+        // --- BACKEND CONFIG MODAL ---
+        function openBackendConfigModal() {
+            document.getElementById('gasUrlInput').value = gasWebAppUrl;
+            document.getElementById('backendConfigMsg').innerText = '';
+            document.getElementById('backendConfigModal').classList.remove('hidden');
+        }
+
+        function closeBackendConfigModal() {
+            document.getElementById('backendConfigModal').classList.add('hidden');
+        }
+
+        async function handleBackendConfigSubmit(event) {
+            event.preventDefault();
+            const url = document.getElementById('gasUrlInput').value.trim();
+            const msg = document.getElementById('backendConfigMsg');
+
+            gasWebAppUrl = url;
+            localStorage.setItem('vectorEd_gasUrl', gasWebAppUrl);
+
+            if (!gasWebAppUrl) {
+                setSyncIndicator('local', 'Local Cache');
+                msg.className = 'text-amber-400 text-xs font-bold';
+                msg.innerText = 'Cloud URL cleared. Switched to browser local storage.';
+                return;
+            }
+
+            msg.className = 'text-sky-400 text-xs font-bold';
+            msg.innerText = 'Connecting & syncing with Google Sheets...';
+            await syncToGoogleSheets();
+            msg.className = 'text-emerald-400 text-xs font-bold';
+            msg.innerText = 'Connected! Data synced with Google Sheets.';
+            setTimeout(() => closeBackendConfigModal(), 1100);
+        }
+
+        async function forcePullFromCloud() {
+            const url = document.getElementById('gasUrlInput').value.trim();
+            const msg = document.getElementById('backendConfigMsg');
+            if (!url) {
+                msg.className = 'text-red-400 text-xs font-bold';
+                msg.innerText = 'Please enter a valid Web App URL first.';
+                return;
+            }
+            gasWebAppUrl = url;
+            localStorage.setItem('vectorEd_gasUrl', gasWebAppUrl);
+            msg.className = 'text-sky-400 text-xs font-bold';
+            msg.innerText = 'Pulling latest records from Google Sheets...';
+            const ok = await fetchFromGoogleSheets();
+            if (ok) {
+                msg.className = 'text-emerald-400 text-xs font-bold';
+                msg.innerText = 'Successfully pulled latest records!';
+                setTimeout(() => closeBackendConfigModal(), 1000);
+            } else {
+                msg.className = 'text-red-400 text-xs font-bold';
+                msg.innerText = 'Could not reach Google Apps Script. Check URL & permissions.';
+            }
         }
 
         // --- RENDER STUDENT GRID ---
@@ -748,16 +1024,14 @@
             grid.innerHTML = '';
 
             studentsList.forEach(student => {
-                // Calculate Overall CMS % from available weeks
                 let totalCorrect = 0;
                 let totalQuestions = 0;
                 Object.values(student.weeks).forEach(w => {
-                    totalCorrect += w.correct;
-                    totalQuestions += w.total;
+                    totalCorrect += Number(w.correct) || 0;
+                    totalQuestions += Number(w.total) || 0;
                 });
-                const overallCms = Math.round((totalCorrect / totalQuestions) * 100) || 0;
+                const overallCms = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
 
-                // Circular gauge values (radius=36, circumference ~ 226)
                 const circumference = 226;
                 const offset = circumference - (overallCms / 100) * circumference;
 
@@ -848,7 +1122,6 @@
             const student = studentsList.find(s => s.id === studentId);
             if (!student) return;
 
-            // If Admin is currently logged in, bypass parent password check
             if (isAdminLoggedIn) {
                 openSkillsReportModal(student);
                 return;
@@ -870,7 +1143,7 @@
             event.preventDefault();
             const inputPass = document.getElementById('parentPasswordInput').value.trim();
 
-            if (activeStudentForAuth && inputPass === activeStudentForAuth.parentPassword) {
+            if (activeStudentForAuth && inputPass === String(activeStudentForAuth.parentPassword)) {
                 const targetStudent = activeStudentForAuth;
                 closeParentAuthModal();
                 openSkillsReportModal(targetStudent);
@@ -883,15 +1156,12 @@
         function openSkillsReportModal(student) {
             activeStudentForModal = student;
 
-            // Populate Modal Header Details
             document.getElementById('reportModalStudentName').innerText = student.name;
             document.getElementById('reportModalPackageBadge').innerHTML = `<i class="fa-solid fa-graduation-cap"></i> ${student.packageTier}`;
             document.getElementById('reportModalSubDetails').innerText = `${student.school} • ${student.grade} • ${student.subject} • ${student.mode}`;
 
-            // Reset week selector to week1
             document.getElementById('reportWeekSelect').value = 'week1';
 
-            // Show admin controls if active
             if (isAdminLoggedIn) {
                 document.getElementById('adminModalControlBar').classList.remove('hidden');
             } else {
@@ -915,22 +1185,16 @@
 
             if (!weekData) return;
 
-            // Update Week Labels
             const weekTitle = selectedWeekKey.replace('week', 'Week ');
             document.getElementById('teacherInsightWeekLabel').innerText = weekTitle;
-
-            // Update Teacher Feedback
             document.getElementById('reportTeacherFeedbackText').innerText = `"${weekData.feedback}"`;
 
-            // Calculate CMS % Formula = (Correct / Total) * 100
             const cmsPercent = Math.round((weekData.correct / weekData.total) * 100);
 
             document.getElementById('kpiCmsValue').innerText = `${cmsPercent}%`;
             document.getElementById('kpiCmsDetail').innerText = `${weekData.correct} / ${weekData.total} Correct`;
-
             document.getElementById('kpiAccuracyValue').innerText = `${cmsPercent}%`;
 
-            // Convert Effort Score (1-5) to 🎓 graduation cap icons
             let caps = '';
             for (let i = 0; i < weekData.effort; i++) {
                 caps += '🎓';
@@ -938,10 +1202,7 @@
             document.getElementById('kpiEffortValue').innerText = caps;
             document.getElementById('kpiEffortText').innerText = `Rating: ${weekData.effort} / 5`;
 
-            // Confidence Score
             document.getElementById('kpiConfidenceValue').innerText = `${weekData.confidence}/5`;
-
-            // Pace (minutes / question)
             document.getElementById('kpiPaceValue').innerText = `${weekData.pace} min/q`;
         }
 
@@ -995,7 +1256,6 @@
 
             renderStudentGrid();
 
-            // Refresh report modal if open
             if (activeStudentForModal) {
                 if (isAdminLoggedIn) {
                     document.getElementById('adminModalControlBar').classList.remove('hidden');
@@ -1023,7 +1283,6 @@
             const newPass = document.getElementById('newAdminPassInput').value.trim();
             const msg = document.getElementById('changeAdminPassMsg');
 
-            // Verification Check for "Jan 01, 2025" (Case-insensitive check)
             if (!answer.includes('jan') || !answer.includes('2025')) {
                 msg.className = 'text-red-400 text-xs font-bold';
                 msg.innerText = 'Incorrect answer to security question.';
@@ -1038,6 +1297,7 @@
 
             adminPasswordState = newPass;
             localStorage.setItem('vectorEd_adminPass', adminPasswordState);
+            syncToGoogleSheets();
 
             msg.className = 'text-emerald-400 text-xs font-bold';
             msg.innerText = 'Master Admin Password successfully updated!';
@@ -1092,7 +1352,6 @@
             const editId = document.getElementById('editStudentId').value;
 
             if (editId) {
-                // Update Existing
                 const student = studentsList.find(s => s.id === editId);
                 if (student) {
                     student.name = document.getElementById('formStudentName').value.trim().toUpperCase();
@@ -1106,7 +1365,6 @@
                     student.parentPassword = document.getElementById('formParentPass').value.trim();
                 }
             } else {
-                // Add New Student
                 const newStudent = {
                     id: 'std-' + Date.now(),
                     name: document.getElementById('formStudentName').value.trim().toUpperCase(),
@@ -1137,12 +1395,23 @@
             const student = studentsList.find(s => s.id === studentId);
             if (!student) return;
 
-            if (confirm(`Are you sure you want to remove ${student.name} from VectorEd Academy's active roster?`)) {
-                studentsList = studentsList.filter(s => s.id !== studentId);
-                saveStudentsToStorage();
-                renderStudentGrid();
-            }
+            pendingDeleteStudentId = studentId;
+            document.getElementById('deleteConfirmText').innerText = `Are you sure you want to remove ${student.name} from VectorEd Academy's active roster?`;
+            document.getElementById('deleteConfirmModal').classList.remove('hidden');
         }
+
+        function closeDeleteConfirmModal() {
+            document.getElementById('deleteConfirmModal').classList.add('hidden');
+            pendingDeleteStudentId = null;
+        }
+
+        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+            if (!pendingDeleteStudentId) return;
+            studentsList = studentsList.filter(s => s.id !== pendingDeleteStudentId);
+            saveStudentsToStorage();
+            renderStudentGrid();
+            closeDeleteConfirmModal();
+        });
 
         // --- EDIT WEEKLY SKILLS SCORES ---
         function openEditSkillsScoresModal() {
