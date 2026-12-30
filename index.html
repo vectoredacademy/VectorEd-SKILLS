@@ -245,14 +245,14 @@
                     <i class="fa-solid fa-user-lock"></i>
                 </div>
                 <h3 class="font-heading font-extrabold text-lg sm:text-xl text-white">Parent Confidential Access</h3>
-                <p id="parentAuthStudentName" class="text-xs text-amber-400 font-bold mt-1">Student: NATASHA BARRETTO</p>
+                <p id="parentAuthStudentName" class="text-xs text-amber-400 font-bold mt-1">Student</p>
                 <p class="text-xs text-slate-400 mt-1.5">Enter the student-specific password provided by VectorEd Academy to view the SKILLS report.</p>
             </div>
 
             <form onsubmit="handleParentAuthSubmit(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Student Password</label>
-                    <input type="password" id="parentPasswordInput" placeholder="Enter student password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    <input type="password" id="parentPasswordInput" autocomplete="current-password" maxlength="128" placeholder="Enter student password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm" required>
                     <p id="parentAuthErrorMsg" class="text-red-400 text-xs mt-1.5 hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> Incorrect password. Please try again.</p>
                 </div>
                 <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl transition text-sm shadow-lg shadow-amber-500/20 active:scale-98">
@@ -279,10 +279,10 @@
                         <i class="fa-solid fa-graduation-cap"></i> MASTERY PACKAGE
                     </span>
                     <h2 id="reportModalStudentName" class="font-heading font-black text-xl sm:text-2xl text-white">
-                        NATASHA BARRETTO
+                        Student
                     </h2>
                     <p id="reportModalSubDetails" class="text-xs text-slate-400 mt-0.5">
-                        UP Diliman • College • GENERAL CHEMISTRY • Online
+                        —
                     </p>
                 </div>
 
@@ -307,7 +307,7 @@
                     <span id="teacherInsightWeekLabel" class="text-[10px] sm:text-[11px] font-bold text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-700">Week 1</span>
                 </div>
                 <p id="reportTeacherFeedbackText" class="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
-                    "Natasha demonstrated superb retention in balancing complex redox reactions this week."
+                    —
                 </p>
             </div>
 
@@ -333,8 +333,8 @@
                                 <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
                                     <i class="fa-solid fa-brain text-amber-400 mr-1.5"></i> Concept Mastery (CMS)
                                 </td>
-                                <td id="kpiCmsValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-amber-400 text-xs sm:text-sm">88%</td>
-                                <td id="kpiCmsDetail" class="py-2.5 px-3 sm:px-4 text-right text-slate-400 text-[11px] sm:text-xs">22 / 25 Correct</td>
+                                <td id="kpiCmsValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-amber-400 text-xs sm:text-sm">—</td>
+                                <td id="kpiCmsDetail" class="py-2.5 px-3 sm:px-4 text-right text-slate-400 text-[11px] sm:text-xs">—</td>
                             </tr>
 
                             <!-- Accuracy Rate % -->
@@ -342,7 +342,7 @@
                                 <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
                                     <i class="fa-solid fa-bullseye text-emerald-400 mr-1.5"></i> Accuracy Rate
                                 </td>
-                                <td id="kpiAccuracyValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-emerald-400 text-xs sm:text-sm">88%</td>
+                                <td id="kpiAccuracyValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-emerald-400 text-xs sm:text-sm">—</td>
                                 <td class="py-2.5 px-3 sm:px-4 text-right text-emerald-400 font-bold text-[11px] sm:text-xs">High Precision</td>
                             </tr>
 
@@ -351,8 +351,8 @@
                                 <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
                                     <i class="fa-solid fa-graduation-cap text-sky-400 mr-1.5"></i> Effort Score
                                 </td>
-                                <td id="kpiEffortValue" class="py-2.5 px-2 sm:px-4 text-center font-bold text-sky-300 text-xs sm:text-sm">🎓🎓🎓🎓</td>
-                                <td id="kpiEffortText" class="py-2.5 px-3 sm:px-4 text-right text-slate-400 text-[11px] sm:text-xs">Rating: 4 / 5</td>
+                                <td id="kpiEffortValue" class="py-2.5 px-2 sm:px-4 text-center font-bold text-sky-300 text-xs sm:text-sm">—</td>
+                                <td id="kpiEffortText" class="py-2.5 px-3 sm:px-4 text-right text-slate-400 text-[11px] sm:text-xs">—</td>
                             </tr>
 
                             <!-- Confidence Score -->
@@ -360,7 +360,7 @@
                                 <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
                                     <i class="fa-solid fa-gauge-high text-purple-400 mr-1.5"></i> Confidence Score
                                 </td>
-                                <td id="kpiConfidenceValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-purple-300 text-xs sm:text-sm">4/5</td>
+                                <td id="kpiConfidenceValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-purple-300 text-xs sm:text-sm">—</td>
                                 <td class="py-2.5 px-3 sm:px-4 text-right text-purple-300 font-bold text-[11px] sm:text-xs">Strong Self-Efficacy</td>
                             </tr>
 
@@ -369,7 +369,7 @@
                                 <td class="py-2.5 px-3 sm:px-4 font-bold text-slate-200 whitespace-nowrap">
                                     <i class="fa-solid fa-stopwatch text-coralAccent mr-1.5"></i> Pace (min/question)
                                 </td>
-                                <td id="kpiPaceValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-red-400 text-xs sm:text-sm">2.2 min/q</td>
+                                <td id="kpiPaceValue" class="py-2.5 px-2 sm:px-4 text-center font-extrabold text-red-400 text-xs sm:text-sm">—</td>
                                 <td class="py-2.5 px-3 sm:px-4 text-right text-slate-400 text-[11px] sm:text-xs">Target: &lt; 3.0 min/q</td>
                             </tr>
                         </tbody>
@@ -402,13 +402,13 @@
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
                 <h3 class="font-heading font-extrabold text-lg sm:text-xl text-white">Admin Master Authentication</h3>
-                <p class="text-xs text-slate-400 mt-1">Default Password: <code class="text-amber-400 bg-slate-950 px-1.5 py-0.5 rounded">123456</code></p>
+                <p class="text-xs text-slate-400 mt-1">Secure server verification</p>
             </div>
 
             <form onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Master Password</label>
-                    <input type="password" id="adminPasswordInput" placeholder="Enter master password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    <input type="password" id="adminPasswordInput" autocomplete="current-password" maxlength="128" placeholder="Enter master password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500 text-sm" required>
                     <p id="adminLoginErrorMsg" class="text-red-400 text-xs mt-1.5 hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> Incorrect master password. Try again.</p>
                 </div>
                 <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 rounded-xl transition text-sm shadow-lg shadow-amber-500/20 active:scale-98">
@@ -430,23 +430,18 @@
                 <h3 class="font-heading font-extrabold text-lg text-white flex items-center gap-2">
                     <i class="fa-solid fa-key text-amber-400"></i> Change Master Password
                 </h3>
-                <p class="text-xs text-slate-400 mt-0.5">Security Question Verification Required</p>
+                <p class="text-xs text-slate-400 mt-0.5">Confirm your current master password.</p>
             </div>
 
             <form onsubmit="handleChangeAdminPassSubmit(event)" class="space-y-3.5">
-                <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-amber-200/90">
-                    <strong>Security Verification Question:</strong><br>
-                    "When was VectorEd Academy Founded?"
-                </div>
-
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Answer</label>
-                    <input type="text" id="secAnswerInput" placeholder="Enter security answer..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Current Master Password</label>
+                    <input type="password" id="currentAdminPassInput" autocomplete="current-password" placeholder="Enter current password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">New Master Password</label>
-                    <input type="password" id="newAdminPassInput" placeholder="Enter new password..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
+                    <input type="password" id="newAdminPassInput" minlength="12" maxlength="128" autocomplete="new-password" placeholder="At least 12 characters" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-500 text-sm" required>
                 </div>
 
                 <p id="changeAdminPassMsg" class="text-xs font-medium"></p>
@@ -526,8 +521,8 @@
                 </div>
 
                 <div>
-                    <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Parent Specific Password</label>
-                    <input type="text" id="formParentPass" placeholder="e.g. student2026" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-amber-400 font-bold focus:outline-none focus:border-amber-500 text-sm" required>
+                    <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1" id="parentPasswordLabel">Parent Specific Password</label>
+                    <input type="password" id="formParentPass" minlength="10" maxlength="128" autocomplete="new-password" placeholder="At least 10 characters" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-amber-400 font-bold focus:outline-none focus:border-amber-500 text-sm" required>
                 </div>
 
                 <div class="flex items-center justify-end gap-2.5 pt-2">
@@ -604,13 +599,13 @@
                 <h3 class="font-heading font-extrabold text-lg text-white flex items-center gap-2">
                     <i class="fa-solid fa-cloud text-sky-400"></i> Google Apps Script Backend
                 </h3>
-                <p class="text-xs text-slate-400 mt-1">Paste your deployed Google Apps Script Web App URL to sync student portfolios across all devices in real-time.</p>
+                <p class="text-xs text-slate-400 mt-1">The deployment URL is configured in the HTML. Pull the latest records securely from the connected spreadsheet.</p>
             </div>
 
             <form onsubmit="handleBackendConfigSubmit(event)" class="space-y-3.5 text-xs">
                 <div>
                     <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Web App URL (/exec)</label>
-                    <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sky-300 focus:outline-none focus:border-sky-500 text-xs">
+                    <input type="url" id="gasUrlInput" readonly placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sky-300 focus:outline-none focus:border-sky-500 text-xs">
                 </div>
 
                 <p id="backendConfigMsg" class="text-xs font-medium"></p>
@@ -620,8 +615,7 @@
                         <i class="fa-solid fa-rotate"></i> Pull Data
                     </button>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="closeBackendConfigModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-bold hover:bg-slate-700 transition">Cancel</button>
-                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold transition">Save & Sync</button>
+                        <button type="button" onclick="closeBackendConfigModal()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold transition">Close</button>
                     </div>
                 </div>
             </form>
@@ -657,147 +651,30 @@
         // =========================================================================
         const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxKIUvMy-GAKcAE44o9Smpmi5oou-F4LaNj3z2SalD04U7ndQM5RhJmDR9bAo_i5Pxt/exec"; 
 
-        let gasWebAppUrl = localStorage.getItem('vectorEd_gasUrl') || DEFAULT_GAS_WEB_APP_URL;
-
-        // Default Master Admin Credentials
-        let adminPasswordState = "123456";
-        const SECURITY_QUESTION_ANSWER = "jan 01, 2025";
+        // The Web App URL is public configuration, not a secret.
+        // Never accept a backend URL from browser storage.
+        const gasWebAppUrl = DEFAULT_GAS_WEB_APP_URL;
+        let studentsList = [];
         let isAdminLoggedIn = false;
-
-        // Active State tracking
+        let adminToken = null;
+        let sessionTimer = null;
         let activeStudentForModal = null;
         let activeStudentForAuth = null;
         let pendingDeleteStudentId = null;
+        let adminBusy = false;
+        let publicLoadId = 0;
 
-        // Default Mock Data for the 6 Students
-        const defaultStudents = [
-            {
-                id: "std-1",
-                name: "NATASHA BARRETTO",
-                school: "UP DILIMAN",
-                grade: "College",
-                subject: "GENERAL CHEMISTRY",
-                mode: "Online",
-                packageTier: "MASTERY PACKAGE",
-                remainingHours: 5,
-                totalHours: 7,
-                parentPassword: "natasha2026",
-                weeks: {
-                    week1: { correct: 22, total: 25, effort: 4, confidence: 4, pace: 2.2, feedback: "Natasha demonstrated superb retention in balancing complex redox reactions this week. Pacing was smooth, though extra practice on stoichiometry under timed conditions is recommended." },
-                    week2: { correct: 23, total: 25, effort: 5, confidence: 4, pace: 2.0, feedback: "Great progress on chemical kinetics and rate law derivations. Answered 92% accurately with fast computational speed." },
-                    week3: { correct: 24, total: 25, effort: 5, confidence: 5, pace: 1.8, feedback: "Mastered equilibrium constants and Le Chatelier's principle. Showing high confidence in multi-step word problems." },
-                    week4: { correct: 25, total: 25, effort: 5, confidence: 5, pace: 1.5, feedback: "Flawless score on acid-base titration curves! Ready for semester final exams." }
-                }
-            },
-            {
-                id: "std-2",
-                name: "VIC LAWRENCE",
-                school: "FEU TECH",
-                grade: "Junior Architecture",
-                subject: "STRENGTH OF MATERIALS",
-                mode: "Face to Face",
-                packageTier: "SCHOLAR'S PACKAGE",
-                remainingHours: 4,
-                totalHours: 10,
-                parentPassword: "vic2026",
-                weeks: {
-                    week1: { correct: 18, total: 20, effort: 4, confidence: 4, pace: 2.5, feedback: "Vic grasped shear stress and moment diagrams quickly. Focused on free-body diagram accuracy during hands-on sessions." },
-                    week2: { correct: 19, total: 20, effort: 5, confidence: 4, pace: 2.1, feedback: "Excellent problem framing on torsional deformation and axial loads. Very consistent compliance." },
-                    week3: { correct: 18, total: 20, effort: 4, confidence: 4, pace: 2.3, feedback: "Solid work on beam deflection and Mohr's circle analysis. Recommended review on sign conventions." },
-                    week4: { correct: 20, total: 20, effort: 5, confidence: 5, pace: 1.9, feedback: "Perfect score on column buckling equations! High architectural engineering readiness." }
-                }
-            },
-            {
-                id: "std-3",
-                name: "AJ ALBA",
-                school: "MAPUA UNIVERSITY",
-                grade: "Sophomore",
-                subject: "DIFFERENTIAL EQUATIONS",
-                mode: "Online",
-                packageTier: "FOUNDATIONS PACKAGE",
-                remainingHours: 1,
-                totalHours: 4,
-                parentPassword: "aj2026",
-                weeks: {
-                    week1: { correct: 15, total: 20, effort: 3, confidence: 3, pace: 3.2, feedback: "AJ worked on first-order separable DEs. Needs additional practice with algebraic integration steps." },
-                    week2: { correct: 16, total: 20, effort: 4, confidence: 3, pace: 2.8, feedback: "Improved solving speed on exact differential equations and integrating factors." },
-                    week3: { correct: 17, total: 20, effort: 4, confidence: 4, pace: 2.5, feedback: "Good effort on homogeneous linear equations with constant coefficients." },
-                    week4: { correct: 18, total: 20, effort: 4, confidence: 4, pace: 2.1, feedback: "Solid performance on Laplace transforms. Ready to upgrade package for advanced topics." }
-                }
-            },
-            {
-                id: "std-4",
-                name: "NADYNE KATE",
-                school: "ATENEO DE MANILA",
-                grade: "Grade 11 STEM",
-                subject: "GENERAL PHYSICS",
-                mode: "Face to Face",
-                packageTier: "MASTERY PACKAGE",
-                remainingHours: 3,
-                totalHours: 7,
-                parentPassword: "nadyne2026",
-                weeks: {
-                    week1: { correct: 17, total: 20, effort: 4, confidence: 4, pace: 2.4, feedback: "Nadyne excelled in 2D kinematics and projectile motion vectors." },
-                    week2: { correct: 18, total: 20, effort: 5, confidence: 4, pace: 2.1, feedback: "Strong grasp of Newton's laws of motion and friction forces on inclined planes." },
-                    week3: { correct: 19, total: 20, effort: 5, confidence: 5, pace: 1.9, feedback: "Excellent performance on work, energy, and momentum conservation laws." },
-                    week4: { correct: 19, total: 20, effort: 5, confidence: 5, pace: 1.8, feedback: "Consistent accuracy in rotational dynamics and torque calculations." }
-                }
-            },
-            {
-                id: "std-5",
-                name: "ENZO ARCIAGA",
-                school: "DE LA SALLE UNIVERSITY",
-                grade: "Freshman",
-                subject: "CALCULUS 1",
-                mode: "Online",
-                packageTier: "SCHOLAR'S PACKAGE",
-                remainingHours: 7,
-                totalHours: 10,
-                parentPassword: "enzo2026",
-                weeks: {
-                    week1: { correct: 24, total: 25, effort: 5, confidence: 5, pace: 1.6, feedback: "Enzo showed outstanding proficiency in limit evaluation and continuity theorems." },
-                    week2: { correct: 25, total: 25, effort: 5, confidence: 5, pace: 1.4, feedback: "Perfect score on implicit differentiation and related rates word problems!" },
-                    week3: { correct: 24, total: 25, effort: 5, confidence: 5, pace: 1.5, feedback: "Excellent execution on optimization problems and curve sketching." },
-                    week4: { correct: 25, total: 25, effort: 5, confidence: 5, pace: 1.2, feedback: "Mastered definite integrals and Fundamental Theorem of Calculus." }
-                }
-            },
-            {
-                id: "std-6",
-                name: "MARCUS GABRIEL",
-                school: "PHILIPPINE SCIENCE HS",
-                grade: "Grade 10",
-                subject: "ADVANCED ALGEBRA",
-                mode: "Face to Face",
-                packageTier: "FOUNDATIONS PACKAGE",
-                remainingHours: 2,
-                totalHours: 4,
-                parentPassword: "marcus2026",
-                weeks: {
-                    week1: { correct: 16, total: 20, effort: 4, confidence: 3, pace: 2.7, feedback: "Marcus worked through quadratic functions and complex number operations." },
-                    week2: { correct: 17, total: 20, effort: 4, confidence: 4, pace: 2.4, feedback: "Solid improvement in polynomial synthetic division and rational root theorem." },
-                    week3: { correct: 18, total: 20, effort: 5, confidence: 4, pace: 2.2, feedback: "Grasped logarithmic and exponential equation solving with ease." },
-                    week4: { correct: 19, total: 20, effort: 5, confidence: 5, pace: 1.9, feedback: "Great result on systems of non-linear equations. Ready for SHS Pre-Calculus." }
-                }
-            }
-        ];
-
-        let studentsList = [];
-
-        // --- APP INITIALIZATION & CLOUD SYNC ---
-        document.addEventListener('DOMContentLoaded', async () => {
+        const $ = id => document.getElementById(id);
+        const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        function clearLegacyStorage() {
+            try {
+                ['vectorEd_adminPass','vectorEd_studentsList','vectorEd_gasUrl'].forEach(key => localStorage.removeItem(key));
+            } catch (_) {}
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            clearLegacyStorage();
             renderLoadingSkeletons();
-            loadLocalData();
-
-            if (gasWebAppUrl) {
-                await fetchFromGoogleSheets();
-            } else {
-                // Brief visual transition if running strictly on local cache without a cloud URL
-                setTimeout(() => {
-                    renderStudentGrid();
-                    updateTotalStudentsBadge();
-                    setSyncIndicator('local', 'Local Cache');
-                }, 350);
-            }
+            fetchFromGoogleSheets();
         });
 
         function renderLoadingSkeletons() {
@@ -838,25 +715,6 @@
             grid.innerHTML = skeletons;
         }
 
-        function loadLocalData() {
-            const savedAdminPass = localStorage.getItem('vectorEd_adminPass');
-            if (savedAdminPass) {
-                adminPasswordState = savedAdminPass;
-            }
-
-            const savedStudents = localStorage.getItem('vectorEd_studentsList');
-            if (savedStudents) {
-                try {
-                    studentsList = JSON.parse(savedStudents);
-                } catch(e) {
-                    studentsList = [...defaultStudents];
-                }
-            } else {
-                studentsList = [...defaultStudents];
-                localStorage.setItem('vectorEd_studentsList', JSON.stringify(studentsList));
-            }
-        }
-
         function setSyncIndicator(state, text) {
             const badge = document.getElementById('syncStatusBadge');
             const realtime = document.getElementById('realtimeBadge');
@@ -874,7 +732,7 @@
                 badge.innerText = text || 'Offline / Error';
                 badge.className = 'ml-2 px-2 py-0.5 rounded bg-red-500/20 text-[10px] text-red-300 border border-red-500/40';
                 realtime.className = 'text-[10px] sm:text-xs font-bold bg-slate-700 text-slate-300 border border-slate-600 px-2 py-0.5 rounded-md flex items-center gap-1.5';
-                realtime.innerHTML = '<i class="fa-solid fa-database text-[10px]"></i> Offline Cache';
+                realtime.innerHTML = '<i class="fa-solid fa-database text-[10px]"></i> Unavailable';
             } else {
                 badge.innerText = text || 'Local Cache';
                 badge.className = 'ml-2 px-2 py-0.5 rounded bg-slate-900 text-[10px] text-slate-300 border border-slate-700';
@@ -883,154 +741,136 @@
             }
         }
 
-        async function fetchFromGoogleSheets() {
-            if (!gasWebAppUrl) return false;
-            setSyncIndicator('syncing', 'Loading Cloud...');
+        async function api(action, fields = {}, get = false) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 30000);
             try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 6000);
-
-                const response = await fetch(`${gasWebAppUrl}?action=getAll&t=${Date.now()}`, {
-                    method: 'GET',
-                    redirect: 'follow',
-                    signal: controller.signal
+                const url = get ? gasWebAppUrl + '?action=' + encodeURIComponent(action) + '&t=' + Date.now() : gasWebAppUrl;
+                const response = await fetch(url, get ? {signal:controller.signal,cache:'no-store'} : {
+                    method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+                    body:JSON.stringify({action,...fields}), signal:controller.signal
                 });
-                clearTimeout(timeoutId);
-
+                if (!response.ok) throw new Error('Unable to reach the server. Please retry.');
                 const result = await response.json();
-                if (result && result.status === 'success') {
-                    if (Array.isArray(result.students) && result.students.length > 0) {
-                        studentsList = result.students;
-                        localStorage.setItem('vectorEd_studentsList', JSON.stringify(studentsList));
-                    } else if (Array.isArray(result.students) && result.students.length === 0) {
-                        // Cloud sheet is empty; seed it with current local data
-                        await syncToGoogleSheets();
-                    }
-                    if (result.adminPass) {
-                        adminPasswordState = String(result.adminPass);
-                        localStorage.setItem('vectorEd_adminPass', adminPasswordState);
-                    }
-                    renderStudentGrid();
-                    updateTotalStudentsBadge();
-                    setSyncIndicator('synced', 'Cloud Synced');
-                    return true;
+                if (result.apiVersion !== 2) throw new Error('Secure backend v2 is not deployed. Contact VectorEd Academy.');
+                if (result.status !== 'success') {
+                    const error = new Error(result.message || 'Request failed.');
+                    error.code = result.code;
+                    throw error;
                 }
-                throw new Error('Invalid backend payload');
-            } catch (err) {
-                console.warn('Google Sheets Fetch fallback:', err.message);
-                renderStudentGrid();
+                return result;
+            } catch (error) {
+                if (error.name === 'AbortError') throw new Error('Server request timed out. Please retry.');
+                if (error instanceof SyntaxError || error instanceof TypeError) throw new Error('Cannot connect to the secure backend. Please retry.');
+                throw error;
+            } finally { clearTimeout(timeout); }
+        }
+        function updateTotalStudentsBadge() {
+            $('totalStudentsCount').innerText = studentsList.length;
+            $('totalStudentsCountMobile').innerText = studentsList.length;
+        }
+        function setRecords(records) {
+            studentsList = records;
+            renderStudentGrid();
+            updateTotalStudentsBadge();
+        }
+        async function fetchFromGoogleSheets() {
+            const loadId = ++publicLoadId;
+            setSyncIndicator('syncing','Loading Cloud...');
+            try {
+                const result = await api('publicList',{},true);
+                if (loadId !== publicLoadId || isAdminLoggedIn) return false;
+                setRecords(result.students);
+                setSyncIndicator('synced','Cloud Synced');
+                return true;
+            } catch (error) {
+                if (loadId !== publicLoadId || isAdminLoggedIn) return false;
+                studentsList = [];
                 updateTotalStudentsBadge();
-                setSyncIndicator('error', 'Offline Cache');
+                $('studentGrid').innerHTML = '<div class="col-span-full rounded-2xl border border-slate-700 bg-slate-900 p-8 text-center text-slate-300 text-sm">Unable to load the secure dashboard.<button onclick="renderLoadingSkeletons(); fetchFromGoogleSheets()" class="block mx-auto mt-4 rounded-xl bg-amber-500 px-4 py-2 font-bold text-slate-950">Try again</button></div>';
+                setSyncIndicator('error','Connection failed');
                 return false;
             }
         }
-
-        async function syncToGoogleSheets() {
-            if (!gasWebAppUrl) return;
-            setSyncIndicator('syncing', 'Saving to Cloud...');
+        function setFormBusy(form,busy) {
+            const btn = form.querySelector('[type="submit"]');
+            if (btn) { btn.disabled = busy; btn.style.opacity = busy ? '.6' : ''; }
+        }
+        function showError(id,message) {
+            const el=$(id);
+            el.textContent=message;
+            el.classList.remove('hidden');
+        }
+        function requireAdminUi() { return isAdminLoggedIn && !!adminToken; }
+        async function adminRequest(action,fields={}) {
+            if (!requireAdminUi()) throw new Error('Please log in as admin.');
+            const originalToken=adminToken;
             try {
-                const response = await fetch(gasWebAppUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'saveAll',
-                        students: studentsList,
-                        adminPass: adminPasswordState
-                    })
-                });
-                const result = await response.json();
-                if (result && result.status === 'success') {
-                    setSyncIndicator('synced', 'Cloud Synced');
-                } else {
-                    setSyncIndicator('error', 'Cloud Save Error');
-                }
-            } catch (err) {
-                console.error('Google Sheets Save Error:', err);
-                setSyncIndicator('error', 'Saved Locally Only');
+                const result=await api(action,{...fields,token:originalToken});
+                if (adminToken!==originalToken) throw new Error('Session closed. Reload the dashboard to check the latest records.');
+                return result;
+            } catch(error) {
+                if(error.code==='UNAUTHORIZED' && adminToken===originalToken) logoutAdmin(false);
+                throw error;
             }
         }
-
-        function saveStudentsToStorage() {
-            localStorage.setItem('vectorEd_studentsList', JSON.stringify(studentsList));
-            updateTotalStudentsBadge();
-            syncToGoogleSheets();
+        async function saveAdmin(action, fields, onSuccess, form) {
+            if (!requireAdminUi() || adminBusy) return;
+            const token=adminToken;
+            adminBusy=true;
+            if(form) setFormBusy(form,true);
+            setSyncIndicator('syncing','Saving to Cloud...');
+            try {
+                const result=await adminRequest(action,fields);
+                if(result.students) setRecords(result.students);
+                setSyncIndicator('synced','Cloud Synced');
+                onSuccess(result);
+            } catch(error) {
+                if(adminToken===token) setSyncIndicator('error','Save not confirmed');
+                alert(error.message);
+            } finally {
+                adminBusy=false;
+                if(form) setFormBusy(form,false);
+            }
         }
-
-        function updateTotalStudentsBadge() {
-            document.getElementById('totalStudentsCount').innerText = studentsList.length;
-            document.getElementById('totalStudentsCountMobile').innerText = studentsList.length;
-        }
-
-        // --- BACKEND CONFIG MODAL ---
+        // Cloud Sync is a read-only endpoint configuration, with an authenticated refresh.
         function openBackendConfigModal() {
-            document.getElementById('gasUrlInput').value = gasWebAppUrl;
-            document.getElementById('backendConfigMsg').innerText = '';
-            document.getElementById('backendConfigModal').classList.remove('hidden');
+            if(!requireAdminUi()) return;
+            $('gasUrlInput').value=gasWebAppUrl;
+            $('backendConfigMsg').innerText='';
+            $('backendConfigModal').classList.remove('hidden');
         }
-
-        function closeBackendConfigModal() {
-            document.getElementById('backendConfigModal').classList.add('hidden');
-        }
-
-        async function handleBackendConfigSubmit(event) {
-            event.preventDefault();
-            const url = document.getElementById('gasUrlInput').value.trim();
-            const msg = document.getElementById('backendConfigMsg');
-
-            gasWebAppUrl = url;
-            localStorage.setItem('vectorEd_gasUrl', gasWebAppUrl);
-
-            if (!gasWebAppUrl) {
-                setSyncIndicator('local', 'Local Cache');
-                msg.className = 'text-amber-400 text-xs font-bold';
-                msg.innerText = 'Cloud URL cleared. Switched to browser local storage.';
-                return;
-            }
-
-            msg.className = 'text-sky-400 text-xs font-bold';
-            msg.innerText = 'Connecting & syncing with Google Sheets...';
-            await syncToGoogleSheets();
-            msg.className = 'text-emerald-400 text-xs font-bold';
-            msg.innerText = 'Connected! Data synced with Google Sheets.';
-            setTimeout(() => closeBackendConfigModal(), 1100);
-        }
-
+        function closeBackendConfigModal() { $('backendConfigModal').classList.add('hidden'); }
+        function handleBackendConfigSubmit(event) { event.preventDefault(); }
         async function forcePullFromCloud() {
-            const url = document.getElementById('gasUrlInput').value.trim();
-            const msg = document.getElementById('backendConfigMsg');
-            if (!url) {
-                msg.className = 'text-red-400 text-xs font-bold';
-                msg.innerText = 'Please enter a valid Web App URL first.';
-                return;
-            }
-            gasWebAppUrl = url;
-            localStorage.setItem('vectorEd_gasUrl', gasWebAppUrl);
-            msg.className = 'text-sky-400 text-xs font-bold';
-            msg.innerText = 'Pulling latest records from Google Sheets...';
-            const ok = await fetchFromGoogleSheets();
-            if (ok) {
-                msg.className = 'text-emerald-400 text-xs font-bold';
-                msg.innerText = 'Successfully pulled latest records!';
-                setTimeout(() => closeBackendConfigModal(), 1000);
-            } else {
-                msg.className = 'text-red-400 text-xs font-bold';
-                msg.innerText = 'Could not reach Google Apps Script. Check URL & permissions.';
-            }
+            if(!requireAdminUi() || adminBusy) return;
+            const msg=$('backendConfigMsg');
+            msg.textContent='Pulling latest records...';
+            try {
+                const result=await adminRequest('adminList');
+                setRecords(result.students);
+                setSyncIndicator('synced','Cloud Synced');
+                msg.textContent='Successfully pulled latest records.';
+            } catch(error) { msg.textContent=error.message; }
         }
 
-        // --- RENDER STUDENT GRID ---
         function renderStudentGrid() {
             const grid = document.getElementById('studentGrid');
             grid.innerHTML = '';
+            if (!studentsList.length) {
+                grid.innerHTML = '<div class="col-span-full rounded-2xl border border-slate-700 bg-slate-900 p-8 text-center text-slate-300 text-sm">No active student portfolios yet.</div>';
+                return;
+            }
 
             studentsList.forEach(student => {
                 let totalCorrect = 0;
                 let totalQuestions = 0;
-                Object.values(student.weeks).forEach(w => {
+                Object.values(student.weeks || {}).forEach(w => {
+                    if (!w || typeof w !== 'object') return;
                     totalCorrect += Number(w.correct) || 0;
                     totalQuestions += Number(w.total) || 0;
                 });
-                const overallCms = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+                const overallCms = Math.max(0, Math.min(100, Number.isFinite(student.overallCms) ? student.overallCms : (totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0)));
 
                 const circumference = 226;
                 const offset = circumference - (overallCms / 100) * circumference;
@@ -1060,10 +900,10 @@
                                 <!-- Package Badge & Hours -->
                                 <div class="text-right flex-1">
                                     <span class="inline-block bg-[#1C2D4A] text-amber-400 text-[9px] sm:text-[10px] font-black px-2 sm:px-2.5 py-1 rounded-full border border-amber-500/40 uppercase tracking-wider">
-                                        🎓 ${student.packageTier}
+                                        🎓 ${escapeHtml(student.packageTier)}
                                     </span>
                                     <div class="mt-1.5 sm:mt-2 text-xs font-extrabold text-red-600">
-                                        Remaining Hours: ${student.remainingHours} / ${student.totalHours}
+                                        Remaining Hours: ${escapeHtml(student.remainingHours)} / ${escapeHtml(student.totalHours)}
                                     </div>
                                     <div class="text-[10px] text-slate-600 font-bold mt-0.5">
                                         Overall Progress Level
@@ -1075,20 +915,20 @@
                             <div class="bg-white/80 border border-[#E5DF9E] rounded-xl p-3 space-y-1.5 mb-3.5 text-xs">
                                 <div class="font-black text-xs sm:text-sm text-[#1C2D4A] flex items-center gap-1.5 border-b border-slate-200 pb-1.5">
                                     <i class="fa-solid fa-user-graduate text-amber-600"></i>
-                                    <span class="truncate">${student.name}</span>
+                                    <span class="truncate">${escapeHtml(student.name)}</span>
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
                                     <div class="text-slate-700 font-semibold truncate">
-                                        🏫 <strong>School:</strong> ${student.school}
+                                        🏫 <strong>School:</strong> ${escapeHtml(student.school)}
                                     </div>
                                     <div class="text-slate-700 font-semibold truncate">
-                                        🎓 <strong>Grade:</strong> ${student.grade}
+                                        🎓 <strong>Grade:</strong> ${escapeHtml(student.grade)}
                                     </div>
                                     <div class="text-slate-700 font-semibold truncate sm:col-span-2">
-                                        📚 <strong>Subject:</strong> <span class="text-[#1C2D4A] font-extrabold">${student.subject}</span>
+                                        📚 <strong>Subject:</strong> <span class="text-[#1C2D4A] font-extrabold">${escapeHtml(student.subject)}</span>
                                     </div>
                                     <div class="text-slate-700 font-semibold sm:col-span-2">
-                                        💻 <strong>Mode:</strong> ${student.mode}
+                                        💻 <strong>Mode:</strong> ${escapeHtml(student.mode)}
                                     </div>
                                 </div>
                             </div>
@@ -1096,16 +936,16 @@
 
                         <!-- Card Action Bar -->
                         <div class="space-y-2">
-                            <button onclick="promptParentAuth('${student.id}')" class="w-full bg-[#F5A623] hover:bg-amber-400 active:scale-98 text-[#1C2D4A] font-extrabold py-2.5 px-3 rounded-xl text-xs transition shadow-md border border-amber-600/40 flex items-center justify-center gap-2">
+                            <button onclick="promptParentAuth(${escapeHtml(JSON.stringify(student.id))})" class="w-full bg-[#F5A623] hover:bg-amber-400 active:scale-98 text-[#1C2D4A] font-extrabold py-2.5 px-3 rounded-xl text-xs transition shadow-md border border-amber-600/40 flex items-center justify-center gap-2">
                                 <span>View SKILLS Report 📊</span>
                             </button>
 
                             ${isAdminLoggedIn ? `
                                 <div class="flex items-center gap-2 pt-1.5 border-t border-slate-300">
-                                    <button onclick="openEditStudentModal('${student.id}')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold py-1.5 text-[11px] rounded-lg transition">
+                                    <button onclick="openEditStudentModal(${escapeHtml(JSON.stringify(student.id))})" class="flex-1 bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold py-1.5 text-[11px] rounded-lg transition">
                                         ✏️ Edit Details
                                     </button>
-                                    <button onclick="deleteStudent('${student.id}')" class="bg-red-600 hover:bg-red-500 text-white font-bold py-1.5 px-3 text-[11px] rounded-lg transition">
+                                    <button onclick="deleteStudent(${escapeHtml(JSON.stringify(student.id))})" class="bg-red-600 hover:bg-red-500 text-white font-bold py-1.5 px-3 text-[11px] rounded-lg transition">
                                         🗑️
                                     </button>
                                 </div>
@@ -1119,340 +959,267 @@
 
         // --- PARENT CONFIDENTIAL AUTHENTICATION ---
         function promptParentAuth(studentId) {
-            const student = studentsList.find(s => s.id === studentId);
-            if (!student) return;
-
-            if (isAdminLoggedIn) {
-                openSkillsReportModal(student);
-                return;
-            }
-
-            activeStudentForAuth = student;
-            document.getElementById('parentAuthStudentName').innerText = `Student: ${student.name}`;
-            document.getElementById('parentPasswordInput').value = '';
-            document.getElementById('parentAuthErrorMsg').classList.add('hidden');
-            document.getElementById('parentAuthModal').classList.remove('hidden');
+            const student=studentsList.find(s=>s.id===studentId);
+            if(!student) return;
+            if(requireAdminUi()) { openSkillsReportModal(student); return; }
+            activeStudentForAuth=student;
+            $('parentAuthStudentName').innerText='Student: '+student.name;
+            $('parentPasswordInput').value='';
+            $('parentAuthErrorMsg').classList.add('hidden');
+            $('parentAuthModal').classList.remove('hidden');
         }
-
         function closeParentAuthModal() {
-            document.getElementById('parentAuthModal').classList.add('hidden');
-            activeStudentForAuth = null;
+            $('parentAuthModal').classList.add('hidden');
+            $('parentPasswordInput').value='';
+            activeStudentForAuth=null;
         }
-
-        function handleParentAuthSubmit(event) {
+        async function handleParentAuthSubmit(event) {
             event.preventDefault();
-            const inputPass = document.getElementById('parentPasswordInput').value.trim();
-
-            if (activeStudentForAuth && inputPass === String(activeStudentForAuth.parentPassword)) {
-                const targetStudent = activeStudentForAuth;
+            const selected=activeStudentForAuth;
+            if(!selected) return;
+            const form=event.currentTarget;
+            const password=$('parentPasswordInput').value.trim();
+            $('parentPasswordInput').value='';
+            $('parentAuthErrorMsg').classList.add('hidden');
+            setFormBusy(form,true);
+            try {
+                const result=await api('parentLogin',{studentId:selected.id,password});
+                if(activeStudentForAuth!==selected) return;
                 closeParentAuthModal();
-                openSkillsReportModal(targetStudent);
-            } else {
-                document.getElementById('parentAuthErrorMsg').classList.remove('hidden');
-            }
+                openSkillsReportModal(result.student);
+            } catch(error) {
+                if(activeStudentForAuth===selected) showError('parentAuthErrorMsg',error.message);
+            } finally { setFormBusy(form,false); }
         }
-
-        // --- SKILLS REPORT MODAL LOGIC ---
+        // --- SKILLS REPORT ---
         function openSkillsReportModal(student) {
-            activeStudentForModal = student;
-
-            document.getElementById('reportModalStudentName').innerText = student.name;
-            document.getElementById('reportModalPackageBadge').innerHTML = `<i class="fa-solid fa-graduation-cap"></i> ${student.packageTier}`;
-            document.getElementById('reportModalSubDetails').innerText = `${student.school} • ${student.grade} • ${student.subject} • ${student.mode}`;
-
-            document.getElementById('reportWeekSelect').value = 'week1';
-
-            if (isAdminLoggedIn) {
-                document.getElementById('adminModalControlBar').classList.remove('hidden');
-            } else {
-                document.getElementById('adminModalControlBar').classList.add('hidden');
-            }
-
+            if(!student || !student.weeks) return;
+            activeStudentForModal=student;
+            $('reportModalStudentName').textContent=student.name;
+            $('reportModalPackageBadge').innerHTML='<i class="fa-solid fa-graduation-cap"></i> '+escapeHtml(student.packageTier);
+            $('reportModalSubDetails').textContent=[student.school,student.grade,student.subject,student.mode].join(' • ');
+            $('reportWeekSelect').value='week1';
+            $('adminModalControlBar').classList.toggle('hidden',!requireAdminUi());
             renderActiveWeekData();
-            document.getElementById('skillsReportModal').classList.remove('hidden');
+            $('skillsReportModal').classList.remove('hidden');
         }
-
+        function clearReportValues() {
+            ['reportModalStudentName','reportModalPackageBadge','reportModalSubDetails','reportTeacherFeedbackText','kpiCmsValue','kpiCmsDetail','kpiAccuracyValue','kpiEffortValue','kpiEffortText','kpiConfidenceValue','kpiPaceValue'].forEach(id=>$(id).textContent='—');
+        }
         function closeSkillsReportModal() {
-            document.getElementById('skillsReportModal').classList.add('hidden');
-            activeStudentForModal = null;
-        }
-
-        function renderActiveWeekData() {
-            if (!activeStudentForModal) return;
-
-            const selectedWeekKey = document.getElementById('reportWeekSelect').value;
-            const weekData = activeStudentForModal.weeks[selectedWeekKey];
-
-            if (!weekData) return;
-
-            const weekTitle = selectedWeekKey.replace('week', 'Week ');
-            document.getElementById('teacherInsightWeekLabel').innerText = weekTitle;
-            document.getElementById('reportTeacherFeedbackText').innerText = `"${weekData.feedback}"`;
-
-            const cmsPercent = Math.round((weekData.correct / weekData.total) * 100);
-
-            document.getElementById('kpiCmsValue').innerText = `${cmsPercent}%`;
-            document.getElementById('kpiCmsDetail').innerText = `${weekData.correct} / ${weekData.total} Correct`;
-            document.getElementById('kpiAccuracyValue').innerText = `${cmsPercent}%`;
-
-            let caps = '';
-            for (let i = 0; i < weekData.effort; i++) {
-                caps += '🎓';
-            }
-            document.getElementById('kpiEffortValue').innerText = caps;
-            document.getElementById('kpiEffortText').innerText = `Rating: ${weekData.effort} / 5`;
-
-            document.getElementById('kpiConfidenceValue').innerText = `${weekData.confidence}/5`;
-            document.getElementById('kpiPaceValue').innerText = `${weekData.pace} min/q`;
-        }
-
-        // --- ADMIN LOGIN & AUTH ---
-        function toggleAdminAuthModal() {
-            if (isAdminLoggedIn) {
-                logoutAdmin();
-            } else {
-                document.getElementById('adminPasswordInput').value = '';
-                document.getElementById('adminLoginErrorMsg').classList.add('hidden');
-                document.getElementById('adminLoginModal').classList.remove('hidden');
-            }
-        }
-
-        function closeAdminLoginModal() {
-            document.getElementById('adminLoginModal').classList.add('hidden');
-        }
-
-        function handleAdminLoginSubmit(event) {
-            event.preventDefault();
-            const inputPass = document.getElementById('adminPasswordInput').value;
-
-            if (inputPass === adminPasswordState) {
-                isAdminLoggedIn = true;
-                closeAdminLoginModal();
-                updateAdminUiState();
-            } else {
-                document.getElementById('adminLoginErrorMsg').classList.remove('hidden');
-            }
-        }
-
-        function logoutAdmin() {
-            isAdminLoggedIn = false;
-            updateAdminUiState();
-        }
-
-        function updateAdminUiState() {
-            const label = document.getElementById('adminBtnLabel');
-            const icon = document.getElementById('adminBtnIcon');
-            const toolbar = document.getElementById('adminToolbar');
-
-            if (isAdminLoggedIn) {
-                label.innerText = 'Admin Mode On';
-                icon.className = 'fa-solid fa-user-check text-xs';
-                toolbar.classList.remove('hidden');
-            } else {
-                label.innerText = '🔒 Admin Login';
-                icon.className = 'fa-solid fa-lock text-xs';
-                toolbar.classList.add('hidden');
-            }
-
-            renderStudentGrid();
-
-            if (activeStudentForModal) {
-                if (isAdminLoggedIn) {
-                    document.getElementById('adminModalControlBar').classList.remove('hidden');
-                } else {
-                    document.getElementById('adminModalControlBar').classList.add('hidden');
-                }
-            }
-        }
-
-        // --- CHANGE ADMIN PASSWORD & SECURITY QUESTION ---
-        function openChangeAdminPassModal() {
-            document.getElementById('secAnswerInput').value = '';
-            document.getElementById('newAdminPassInput').value = '';
-            document.getElementById('changeAdminPassMsg').innerText = '';
-            document.getElementById('changeAdminPassModal').classList.remove('hidden');
-        }
-
-        function closeChangeAdminPassModal() {
-            document.getElementById('changeAdminPassModal').classList.add('hidden');
-        }
-
-        function handleChangeAdminPassSubmit(event) {
-            event.preventDefault();
-            const answer = document.getElementById('secAnswerInput').value.trim().toLowerCase();
-            const newPass = document.getElementById('newAdminPassInput').value.trim();
-            const msg = document.getElementById('changeAdminPassMsg');
-
-            if (!answer.includes('jan') || !answer.includes('2025')) {
-                msg.className = 'text-red-400 text-xs font-bold';
-                msg.innerText = 'Incorrect answer to security question.';
-                return;
-            }
-
-            if (newPass.length < 4) {
-                msg.className = 'text-red-400 text-xs font-bold';
-                msg.innerText = 'Password must be at least 4 characters.';
-                return;
-            }
-
-            adminPasswordState = newPass;
-            localStorage.setItem('vectorEd_adminPass', adminPasswordState);
-            syncToGoogleSheets();
-
-            msg.className = 'text-emerald-400 text-xs font-bold';
-            msg.innerText = 'Master Admin Password successfully updated!';
-
-            setTimeout(() => {
-                closeChangeAdminPassModal();
-            }, 1200);
-        }
-
-        // --- ADD / EDIT STUDENT PORTFOLIO ---
-        function openAddStudentModal() {
-            document.getElementById('addStudentModalTitle').innerText = 'Add New Student Portfolio';
-            document.getElementById('editStudentId').value = '';
-            document.getElementById('formStudentName').value = '';
-            document.getElementById('formSchool').value = '';
-            document.getElementById('formGrade').value = '';
-            document.getElementById('formSubject').value = '';
-            document.getElementById('formMode').value = 'Online';
-            document.getElementById('formPackage').value = 'MASTERY PACKAGE';
-            document.getElementById('formRemainingHours').value = '5';
-            document.getElementById('formTotalHours').value = '7';
-            document.getElementById('formParentPass').value = 'student2026';
-
-            document.getElementById('addStudentModal').classList.remove('hidden');
-        }
-
-        function openEditStudentModal(studentId) {
-            const student = studentsList.find(s => s.id === studentId);
-            if (!student) return;
-
-            document.getElementById('addStudentModalTitle').innerText = `Edit ${student.name}'s Portfolio`;
-            document.getElementById('editStudentId').value = student.id;
-            document.getElementById('formStudentName').value = student.name;
-            document.getElementById('formSchool').value = student.school;
-            document.getElementById('formGrade').value = student.grade;
-            document.getElementById('formSubject').value = student.subject;
-            document.getElementById('formMode').value = student.mode;
-            document.getElementById('formPackage').value = student.packageTier;
-            document.getElementById('formRemainingHours').value = student.remainingHours;
-            document.getElementById('formTotalHours').value = student.totalHours;
-            document.getElementById('formParentPass').value = student.parentPassword;
-
-            document.getElementById('addStudentModal').classList.remove('hidden');
-        }
-
-        function closeAddStudentModal() {
-            document.getElementById('addStudentModal').classList.add('hidden');
-        }
-
-        function handleAddStudentSubmit(event) {
-            event.preventDefault();
-            const editId = document.getElementById('editStudentId').value;
-
-            if (editId) {
-                const student = studentsList.find(s => s.id === editId);
-                if (student) {
-                    student.name = document.getElementById('formStudentName').value.trim().toUpperCase();
-                    student.school = document.getElementById('formSchool').value.trim();
-                    student.grade = document.getElementById('formGrade').value.trim();
-                    student.subject = document.getElementById('formSubject').value.trim().toUpperCase();
-                    student.mode = document.getElementById('formMode').value;
-                    student.packageTier = document.getElementById('formPackage').value;
-                    student.remainingHours = parseFloat(document.getElementById('formRemainingHours').value) || 0;
-                    student.totalHours = parseFloat(document.getElementById('formTotalHours').value) || 0.5;
-                    student.parentPassword = document.getElementById('formParentPass').value.trim();
-                }
-            } else {
-                const newStudent = {
-                    id: 'std-' + Date.now(),
-                    name: document.getElementById('formStudentName').value.trim().toUpperCase(),
-                    school: document.getElementById('formSchool').value.trim(),
-                    grade: document.getElementById('formGrade').value.trim(),
-                    subject: document.getElementById('formSubject').value.trim().toUpperCase(),
-                    mode: document.getElementById('formMode').value,
-                    packageTier: document.getElementById('formPackage').value,
-                    remainingHours: parseFloat(document.getElementById('formRemainingHours').value) || 0,
-                    totalHours: parseFloat(document.getElementById('formTotalHours').value) || 0.5,
-                    parentPassword: document.getElementById('formParentPass').value.trim(),
-                    weeks: {
-                        week1: { correct: 18, total: 20, effort: 4, confidence: 4, pace: 2.5, feedback: "Initial baseline diagnostic session completed smoothly." },
-                        week2: { correct: 19, total: 20, effort: 4, confidence: 4, pace: 2.2, feedback: "Consistent problem solving effort across core concepts." },
-                        week3: { correct: 19, total: 20, effort: 5, confidence: 4, pace: 2.0, feedback: "Showing great retention and speed during guided practice." },
-                        week4: { correct: 20, total: 20, effort: 5, confidence: 5, pace: 1.8, feedback: "Achieved full concept mastery for current package goals." }
-                    }
-                };
-                studentsList.push(newStudent);
-            }
-
-            saveStudentsToStorage();
-            renderStudentGrid();
-            closeAddStudentModal();
-        }
-
-        function deleteStudent(studentId) {
-            const student = studentsList.find(s => s.id === studentId);
-            if (!student) return;
-
-            pendingDeleteStudentId = studentId;
-            document.getElementById('deleteConfirmText').innerText = `Are you sure you want to remove ${student.name} from VectorEd Academy's active roster?`;
-            document.getElementById('deleteConfirmModal').classList.remove('hidden');
-        }
-
-        function closeDeleteConfirmModal() {
-            document.getElementById('deleteConfirmModal').classList.add('hidden');
-            pendingDeleteStudentId = null;
-        }
-
-        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
-            if (!pendingDeleteStudentId) return;
-            studentsList = studentsList.filter(s => s.id !== pendingDeleteStudentId);
-            saveStudentsToStorage();
-            renderStudentGrid();
-            closeDeleteConfirmModal();
-        });
-
-        // --- EDIT WEEKLY SKILLS SCORES ---
-        function openEditSkillsScoresModal() {
-            if (!activeStudentForModal) return;
-
-            const selectedWeekKey = document.getElementById('reportWeekSelect').value;
-            const weekData = activeStudentForModal.weeks[selectedWeekKey];
-
-            document.getElementById('editWeekTitleLabel').innerText = selectedWeekKey.replace('week', 'Week ');
-            document.getElementById('editCorrectInput').value = weekData.correct;
-            document.getElementById('editTotalInput').value = weekData.total;
-            document.getElementById('editEffortInput').value = weekData.effort;
-            document.getElementById('editConfidenceInput').value = weekData.confidence;
-            document.getElementById('editPaceInput').value = weekData.pace;
-            document.getElementById('editTeacherFeedbackInput').value = weekData.feedback;
-
-            document.getElementById('editSkillsScoresModal').classList.remove('hidden');
-        }
-
-        function closeEditSkillsScoresModal() {
-            document.getElementById('editSkillsScoresModal').classList.add('hidden');
-        }
-
-        function handleEditSkillsScoresSubmit(event) {
-            event.preventDefault();
-            if (!activeStudentForModal) return;
-
-            const selectedWeekKey = document.getElementById('reportWeekSelect').value;
-            const weekData = activeStudentForModal.weeks[selectedWeekKey];
-
-            weekData.correct = parseInt(document.getElementById('editCorrectInput').value) || 0;
-            weekData.total = parseInt(document.getElementById('editTotalInput').value) || 1;
-            weekData.effort = parseInt(document.getElementById('editEffortInput').value) || 1;
-            weekData.confidence = parseInt(document.getElementById('editConfidenceInput').value) || 1;
-            weekData.pace = parseFloat(document.getElementById('editPaceInput').value) || 2.0;
-            weekData.feedback = document.getElementById('editTeacherFeedbackInput').value.trim();
-
-            saveStudentsToStorage();
-            renderActiveWeekData();
-            renderStudentGrid();
+            $('skillsReportModal').classList.add('hidden');
+            activeStudentForModal=null;
+            clearReportValues();
             closeEditSkillsScoresModal();
+        }
+        function renderActiveWeekData() {
+            if(!activeStudentForModal) return;
+            const key=$('reportWeekSelect').value;
+            const w=activeStudentForModal.weeks[key];
+            $('teacherInsightWeekLabel').textContent=key.replace('week','Week ');
+            if(!w) {
+                $('reportTeacherFeedbackText').textContent='No report has been recorded for this week.';
+                ['kpiCmsValue','kpiCmsDetail','kpiAccuracyValue','kpiEffortValue','kpiEffortText','kpiConfidenceValue','kpiPaceValue'].forEach(id=>$(id).textContent='—');
+                return;
+            }
+            const pct=Number(w.total)>0?Math.round(Number(w.correct)/Number(w.total)*100):0;
+            $('reportTeacherFeedbackText').textContent=w.feedback || '—';
+            $('kpiCmsValue').textContent=pct+'%';
+            $('kpiCmsDetail').textContent=w.correct+' / '+w.total+' Correct';
+            $('kpiAccuracyValue').textContent=pct+'%';
+            $('kpiEffortValue').textContent='🎓'.repeat(Math.max(0,Math.min(5,Math.floor(Number(w.effort)||0))));
+            $('kpiEffortText').textContent='Rating: '+w.effort+' / 5';
+            $('kpiConfidenceValue').textContent=w.confidence+'/5';
+            $('kpiPaceValue').textContent=w.pace+' min/q';
+        }
+
+        // --- ADMIN LOGIN ---
+        function toggleAdminAuthModal() {
+            if(requireAdminUi()) { logoutAdmin(); return; }
+            $('adminPasswordInput').value='';
+            $('adminLoginErrorMsg').classList.add('hidden');
+            $('adminLoginModal').classList.remove('hidden');
+        }
+        function closeAdminLoginModal() {
+            $('adminLoginModal').classList.add('hidden');
+            $('adminPasswordInput').value='';
+        }
+        async function handleAdminLoginSubmit(event) {
+            event.preventDefault();
+            const form=event.currentTarget;
+            const password=$('adminPasswordInput').value;
+            $('adminPasswordInput').value='';
+            $('adminLoginErrorMsg').classList.add('hidden');
+            setFormBusy(form,true);
+            try {
+                const result=await api('adminLogin',{password});
+                if($('adminLoginModal').classList.contains('hidden')) {
+                    api('logout',{token:result.token}).catch(()=>{});
+                    return;
+                }
+                adminToken=result.token;
+                isAdminLoggedIn=true;
+                publicLoadId++;
+                clearTimeout(sessionTimer);
+                sessionTimer=setTimeout(()=>logoutAdmin(),result.expiresIn*1000);
+                closeParentAuthModal();
+                closeSkillsReportModal();
+                closeAdminLoginModal();
+                setRecords(result.students);
+                updateAdminUiState();
+                setSyncIndicator('synced','Cloud Synced');
+            } catch(error) {
+                showError('adminLoginErrorMsg',error.message);
+            } finally { setFormBusy(form,false); }
+        }
+        function logoutAdmin(revoke=true) {
+            const old=adminToken;
+            adminToken=null;
+            isAdminLoggedIn=false;
+            clearTimeout(sessionTimer);
+            studentsList=[];
+            closeSkillsReportModal();
+            closeParentAuthModal();
+            closeAdminLoginModal();
+            closeAddStudentModal();
+            closeChangeAdminPassModal();
+            closeBackendConfigModal();
+            closeDeleteConfirmModal();
+            // Remove sensitive values left in closed admin forms.
+            ['editStudentId','formStudentName','formSchool','formGrade','formSubject','formParentPass','formRemainingHours','formTotalHours','editTeacherFeedbackInput','editCorrectInput','editTotalInput','editEffortInput','editConfidenceInput','editPaceInput','currentAdminPassInput','newAdminPassInput'].forEach(id=>$(id).value='');
+            updateAdminUiState();
+            renderLoadingSkeletons();
+            fetchFromGoogleSheets();
+            if(revoke && old) api('logout',{token:old}).catch(()=>{});
+        }
+        function updateAdminUiState() {
+            $('adminBtnLabel').innerText=requireAdminUi()?'Admin Mode On':'🔒 Admin Login';
+            $('adminBtnIcon').className=requireAdminUi()?'fa-solid fa-user-check text-xs':'fa-solid fa-lock text-xs';
+            $('adminToolbar').classList.toggle('hidden',!requireAdminUi());
+            $('adminModalControlBar').classList.toggle('hidden',!requireAdminUi());
+            renderStudentGrid();
+        }
+        function openChangeAdminPassModal() {
+            if(!requireAdminUi()) return;
+            $('currentAdminPassInput').value='';
+            $('newAdminPassInput').value='';
+            $('changeAdminPassMsg').textContent='';
+            $('changeAdminPassModal').classList.remove('hidden');
+        }
+        function closeChangeAdminPassModal() {
+            $('changeAdminPassModal').classList.add('hidden');
+            $('currentAdminPassInput').value='';
+            $('newAdminPassInput').value='';
+        }
+        async function handleChangeAdminPassSubmit(event) {
+            event.preventDefault();
+            if(!requireAdminUi()||adminBusy) return;
+            const currentPassword=$('currentAdminPassInput').value;
+            const newPassword=$('newAdminPassInput').value;
+            const form=event.currentTarget;
+            $('currentAdminPassInput').value='';
+            $('newAdminPassInput').value='';
+            await saveAdmin('changeAdminPassword',{currentPassword,newPassword},()=>{
+                alert('Master password updated. Please sign in again.');
+                logoutAdmin(false);
+            },form);
+        }
+
+        // --- ADD / EDIT STUDENT ---
+        function openAddStudentModal() {
+            if(!requireAdminUi()) return;
+            $('addStudentModalTitle').textContent='Add New Student Portfolio';
+            ['editStudentId','formStudentName','formSchool','formGrade','formSubject','formParentPass'].forEach(id=>$(id).value='');
+            $('formMode').value='Online';
+            $('formPackage').value='MASTERY PACKAGE';
+            $('formRemainingHours').value='5';
+            $('formTotalHours').value='7';
+            $('formParentPass').required=true;
+            $('formParentPass').placeholder='At least 10 characters';
+            $('parentPasswordLabel').textContent='Parent Specific Password';
+            $('addStudentModal').classList.remove('hidden');
+        }
+        function openEditStudentModal(id) {
+            if(!requireAdminUi()) return;
+            const s=studentsList.find(s=>s.id===id);
+            if(!s) return;
+            $('addStudentModalTitle').textContent='Edit '+s.name+"'s Portfolio";
+            $('editStudentId').value=s.id;
+            const mapping={formStudentName:'name',formSchool:'school',formGrade:'grade',formSubject:'subject',formMode:'mode',formPackage:'packageTier',formRemainingHours:'remainingHours',formTotalHours:'totalHours'};
+            Object.entries(mapping).forEach(([id,key])=>$(id).value=s[key]);
+            $('formParentPass').value='';
+            $('formParentPass').required=false;
+            $('formParentPass').placeholder='Leave blank to keep existing password';
+            $('parentPasswordLabel').textContent='Reset Parent Password (optional)';
+            $('addStudentModal').classList.remove('hidden');
+        }
+        function closeAddStudentModal() {
+            $('addStudentModal').classList.add('hidden');
+            $('formParentPass').value='';
+        }
+        async function handleAddStudentSubmit(event) {
+            event.preventDefault();
+            if(!requireAdminUi()||adminBusy) return;
+            const student={
+                id:$('editStudentId').value,
+                name:$('formStudentName').value.trim().toUpperCase(),
+                school:$('formSchool').value.trim(),grade:$('formGrade').value.trim(),
+                subject:$('formSubject').value.trim().toUpperCase(),mode:$('formMode').value,
+                packageTier:$('formPackage').value,remainingHours:Number($('formRemainingHours').value),
+                totalHours:Number($('formTotalHours').value)
+            };
+            await saveAdmin('saveStudent',{student,newPassword:$('formParentPass').value.trim()},()=>{
+                closeAddStudentModal();
+            },event.currentTarget);
+        }
+        function deleteStudent(id) {
+            if(!requireAdminUi()) return;
+            const s=studentsList.find(s=>s.id===id);
+            if(!s) return;
+            pendingDeleteStudentId=id;
+            $('deleteConfirmText').textContent='Are you sure you want to remove '+s.name+" from VectorEd Academy's active roster?";
+            $('deleteConfirmModal').classList.remove('hidden');
+        }
+        function closeDeleteConfirmModal() {
+            $('deleteConfirmModal').classList.add('hidden');
+            pendingDeleteStudentId=null;
+        }
+        $('confirmDeleteBtn').addEventListener('click',async()=>{
+            if(!pendingDeleteStudentId||!requireAdminUi()) return;
+            const studentId=pendingDeleteStudentId;
+            await saveAdmin('deleteStudent',{studentId},()=>closeDeleteConfirmModal());
+        });
+        function openEditSkillsScoresModal() {
+            if(!activeStudentForModal||!requireAdminUi()) return;
+            const key=$('reportWeekSelect').value;
+            const w=activeStudentForModal.weeks[key] || {correct:0,total:1,effort:1,confidence:1,pace:2,feedback:''};
+            $('editWeekTitleLabel').textContent=key.replace('week','Week ');
+            const fields={editCorrectInput:'correct',editTotalInput:'total',editEffortInput:'effort',editConfidenceInput:'confidence',editPaceInput:'pace',editTeacherFeedbackInput:'feedback'};
+            Object.entries(fields).forEach(([id,k])=>$(id).value=w[k]);
+            $('editSkillsScoresModal').classList.remove('hidden');
+        }
+        function closeEditSkillsScoresModal() {
+            $('editSkillsScoresModal').classList.add('hidden');
+            $('editTeacherFeedbackInput').value='';
+        }
+        async function handleEditSkillsScoresSubmit(event) {
+            event.preventDefault();
+            if(!activeStudentForModal||!requireAdminUi()||adminBusy) return;
+            const id=activeStudentForModal.id;
+            const weekKey=$('reportWeekSelect').value;
+            const week={
+                correct:Number($('editCorrectInput').value),total:Number($('editTotalInput').value),
+                effort:Number($('editEffortInput').value),confidence:Number($('editConfidenceInput').value),
+                pace:Number($('editPaceInput').value),feedback:$('editTeacherFeedbackInput').value.trim()
+            };
+            await saveAdmin('saveWeek',{studentId:id,weekKey,week},()=>{
+                const updated=studentsList.find(s=>s.id===id);
+                if(updated && activeStudentForModal && activeStudentForModal.id===id) {
+                    activeStudentForModal=updated;
+                    renderActiveWeekData();
+                }
+                closeEditSkillsScoresModal();
+            },event.currentTarget);
         }
     </script>
 </body>
