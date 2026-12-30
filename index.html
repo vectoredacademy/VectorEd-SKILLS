@@ -105,6 +105,16 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #F5A623;
         }
+    
+        /* Weekly feedback presentation only; saved feedback remains plain text. */
+        .weekly-feedback { font-style: normal; line-height: 1.7; overflow-wrap: anywhere; min-width: 0; }
+        .weekly-feedback p { margin: 0 0 .8rem; text-align: justify; white-space: pre-wrap; }
+        .weekly-feedback p:last-child { margin-bottom: 0; }
+        .weekly-feedback .feedback-heading { display: block; color: #fbbf24; font-weight: 700; text-align: left; margin-bottom: .3rem; }
+        .weekly-feedback strong { font-weight: 700; }
+        .weekly-feedback ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 .8rem; }
+        .weekly-feedback li { margin-bottom: .3rem; text-align: justify; }
+        @media (max-width: 640px) { .weekly-feedback { font-size: .875rem; } }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
@@ -304,11 +314,9 @@
                     <h3 class="font-heading font-bold text-xs sm:text-sm text-amber-400 flex items-center gap-2">
                         <i class="fa-solid fa-lightbulb"></i> Teacher's Weekly Insights & Guidance 💡
                     </h3>
-                    <span id="teacherInsightWeekLabel" class="text-[10px] sm:text-[11px] font-bold text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-700">Week 1</span>
+                    <span id="teacherInsightWeekLabel" class="shrink-0 whitespace-nowrap text-[10px] sm:text-[11px] font-bold text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-700">Week 1</span>
                 </div>
-                <p id="reportTeacherFeedbackText" class="text-xs sm:text-sm text-slate-200 leading-relaxed italic">
-                    —
-                </p>
+                <div id="reportTeacherFeedbackText" class="weekly-feedback text-xs sm:text-sm text-slate-200">—</div>
             </div>
 
             <!-- OFFICIAL VECTORED SKILLS KPI TABLE -->
@@ -576,7 +584,8 @@
 
                 <div>
                     <label class="block font-semibold uppercase tracking-wider text-slate-300 mb-1">Teacher's Weekly Feedback</label>
-                    <textarea id="editTeacherFeedbackInput" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500 text-xs" required></textarea>
+                    <textarea id="editTeacherFeedbackInput" rows="7" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-amber-500 text-xs" required></textarea>
+                    <p class="mt-1 text-[11px] text-slate-400">Use blank lines for paragraphs, **bold**, *italic*, or - for bullets. Strengths:, Areas for Improvement:, and Action Plan: are formatted automatically.</p>
                 </div>
 
                 <div class="flex items-center justify-end gap-2.5 pt-2">
@@ -1012,6 +1021,56 @@
             clearReportValues();
             closeEditSkillsScoresModal();
         }
+        // Safe, display-only formatting: never interpret feedback as HTML.
+        function appendFeedbackInline(node, value) {
+            const pattern = /\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g;
+            let last = 0;
+            for (const match of value.matchAll(pattern)) {
+                node.appendChild(document.createTextNode(value.slice(last, match.index)));
+                const el = document.createElement(match[1] !== undefined ? 'strong' : 'em');
+                el.textContent = match[1] !== undefined ? match[1] : match[2];
+                node.appendChild(el);
+                last = match.index + match[0].length;
+            }
+            node.appendChild(document.createTextNode(value.slice(last)));
+        }
+        function renderTeacherFeedback(value) {
+            const target = $('reportTeacherFeedbackText');
+            target.textContent = '';
+            const raw = String(value || '—').replace(/\r\n?/g, '\n').trim();
+            // Also recognize existing feedback saved as a single paragraph.
+            const headings = /(?:\*\*)?(Strengths|Areas for Improvement|Action Plan)\s*:(?:\*\*)?/gi;
+            const formatted = raw.replace(headings, (_, heading) => '\n\n' + heading + ':\n').trim();
+            for (const block of formatted.split(/\n\s*\n/)) {
+                const lines = block.split('\n');
+                const heading = lines[0].match(/^(Strengths|Areas for Improvement|Action Plan):$/i);
+                if (heading) {
+                    const el = document.createElement('strong');
+                    el.className = 'feedback-heading';
+                    el.textContent = heading[1];
+                    target.appendChild(el);
+                    lines.shift();
+                }
+                let paragraph = [], list = null;
+                const flush = () => {
+                    if (!paragraph.length) return;
+                    const p = document.createElement('p');
+                    appendFeedbackInline(p, paragraph.join('\n'));
+                    target.appendChild(p);
+                    paragraph = [];
+                };
+                for (const line of lines) {
+                    const bullet = line.match(/^\s*[-•]\s+(.+)$/);
+                    if (bullet) {
+                        flush();
+                        if (!list) { list = document.createElement('ul'); target.appendChild(list); }
+                        const li = document.createElement('li');
+                        appendFeedbackInline(li, bullet[1]); list.appendChild(li);
+                    } else { list = null; paragraph.push(line); }
+                }
+                flush();
+            }
+        }
         function renderActiveWeekData() {
             if(!activeStudentForModal) return;
             const key=$('reportWeekSelect').value;
@@ -1023,7 +1082,7 @@
                 return;
             }
             const pct=Number(w.total)>0?Math.round(Number(w.correct)/Number(w.total)*100):0;
-            $('reportTeacherFeedbackText').textContent=w.feedback || '—';
+            renderTeacherFeedback(w.feedback);
             $('kpiCmsValue').textContent=pct+'%';
             $('kpiCmsDetail').textContent=w.correct+' / '+w.total+' Correct';
             $('kpiAccuracyValue').textContent=pct+'%';
